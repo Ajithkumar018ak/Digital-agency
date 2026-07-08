@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Agency</title>
+    <meta name="description"
+        content="AETHER is a premium digital agency specializing in luxury web design, bespoke app development, brand identities, and AI automation. Elevate your digital presence.">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/preloader.css">
+    <link rel="stylesheet" href="css/login.css">
+    <script src="js/preloader.js" defer></script>
+</head>
+
+<body>
+
+    <!-- --- HEADER / NAVBAR --- -->
+    <header id="header" class="header">
+        <div class="container nav-container flex-between">
+            <a href="index.html" class="logo-text">
+                <img src="assets/logo/logo.webp" alt="Aether Logo">
+
+            </a>
+
+            <nav class="nav-menu">
+                <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+                <div class="nav-item"><a href="about.html" class="nav-link">About</a></div>
+                <div class="nav-item"><a href="services.html" class="nav-link">Services</a></div>
+                <div class="nav-item"><a href="portfolio.html" class="nav-link">Portfolio</a></div>
+                <div class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></div>
+                <div class="nav-item"><a href="team.html" class="nav-link">Team</a></div>
+                <div class="nav-item"><a href="careers.html" class="nav-link">Careers</a></div>
+                <div class="nav-item"><a href="blog.html" class="nav-link">Blog</a></div>
+                <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
+                <div class="nav-item"><a href="index.html#faq" class="nav-link">FAQ</a></div>
+            </nav>
+
+            <div class="nav-btn" style="display: flex; gap: 15px; align-items: center;">
+                <a href="login.html" class="btn-login">Login</a>
+                <a href="contact.html" class="btn btn-primary" style="padding: 10px 22px; font-size: 0.85rem;">Let's
+                    Talk</a>
+            </div>
+
+            <button id="hamburger" class="hamburger" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- --- MOBILE NAV FULLSCREEN --- -->
+    <div id="mobile-nav" class="mobile-nav">
+        <div class="mobile-menu">
+            <div class="mobile-item"><a href="index.html" class="mobile-link">Home</a></div>
+            <div class="mobile-item"><a href="about.html" class="mobile-link">About</a></div>
+            <div class="mobile-item"><a href="services.html" class="mobile-link">Services</a></div>
+            <div class="mobile-item"><a href="portfolio.html" class="mobile-link">Portfolio</a></div>
+            <div class="mobile-item"><a href="pricing.html" class="mobile-link">Pricing</a></div>
+            <div class="mobile-item"><a href="team.html" class="mobile-link">Team</a></div>
+            <div class="mobile-item"><a href="careers.html" class="mobile-link">Careers</a></div>
+            <div class="mobile-item"><a href="blog.html" class="mobile-link">Blog</a></div>
+            <div class="mobile-item"><a href="contact.html" class="mobile-link">Contact</a></div>
+            <div class="mobile-item"><a href="index.html#faq" class="mobile-link">FAQ</a></div>
+            <div class="mobile-item"><a href="login.html" class="mobile-link">Login</a></div>
+        </div>
+
+    </div>
+
+    <!-- --- MAIN CONTENT --- -->
+    <main>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero"
+            style="min-height: 100vh; display: flex; align-items: center; padding-top: 130px; overflow: hidden;">
+            <div class="glow-orb glow-1"></div>
+            <div class="glow-orb glow-2"></div>
+            <div class="container grid grid-2" style="align-items: center;">
+                <div class="hero-content reveal reveal-left">
+                    <div class="section-tag" style="margin-bottom: 20px;">Elite Digital Craftsmanship</div>
+                    <h1 style="font-size: 4rem; line-height: 1.1; margin-bottom: 25px;">
+                        Sculpting Premium <br>
+                        <span class="typing-text typing-cursor"
+                            data-words='["Digital Experiences", "Bespoke Platforms", "Luxury Brands", "AI Solutions"]'></span>
+                    </h1>
+                    <p style="color: var(--text-muted); font-size: 1.2rem; margin-bottom: 40px; max-width: 520px;">
+                        We collaborate with global visionaries to design and engineer award-winning interfaces, software
+                        products, and interactive marketing platforms.
+                    </p>
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                        <a href="portfolio.html" class="btn btn-primary">View Our Work</a>
+                        <a href="contact.html" class="btn btn-secondary">Get In Touch</a>
+                    </div>
+                </div>
+                <div class="hero-image reveal reveal-right flex-center" style="position: relative;">
+                    <div
+                        style="position: absolute; width: 85%; height: 85%; border: 1px solid rgba(255,255,255,0.05); border-radius: 30px; transform: rotate(-5deg); z-index: 1;">
+                    </div>
+                    <img src="assets/images/home1.webp" alt="Aether Digital Art" class="float-anim"
+                        style="width: 90%; border-radius: 24px; box-shadow: 0 30px 60px rgba(0,0,0,0.6); position: relative; z-index: 2; border: 1px solid var(--card-border);">
+                </div>
+            </div>
+        </section>
+
+        <!-- Trusted Companies Marquee -->
+        <section id="trusted"
+            style="padding: 40px 0; border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border); background: rgba(255,255,255,0.01);">
+            <div class="container" style="overflow: hidden;">
+                <div class="marquee-content flex-between" style="gap: 80px;">
+                    <!-- Double elements for infinite loop effect -->
+                    <span
+                        style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: rgba(255,255,255,0.25);"><i
+                            class="fab fa-apple"></i> APPLE INC</span>
+                    <span
+                        style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: rgba(255,255,255,0.25);"><i
+                            class="fab fa-microsoft"></i> MICROSOFT</span>
+                    <span
+                        style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: rgba(255,255,255,0.25);"><i
+                            class="fab fa-nvidia"></i> NVIDIA</span>
+                    <span
+                        style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: rgba(255,255,255,0.25);"><i
+                            class="fab fa-amazon"></i> AMAZON</span>
+                    <span
+                        style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: rgba(255,255,255,0.25);"><i
+                            class="fab fa-google"></i> GOOGLE</span>
+                    <!-- Repeat -->
+                    <span
+                        style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: rgba(255,255,255,0.25);"><i
+                            class="fab fa-apple"></i> APPLE INC</span>
+                    <span
+                        style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: rgba(255,255,255,0.25);"><i
+                            class="fab fa-microsoft"></i> MICROSOFT</span>
+                    <span
+                        style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: rgba(255,255,255,0.25);"><i
+                            class="fab fa-nvidia"></i> NVIDIA</span>
+                    <span
+                        style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: rgba(255,255,255,0.25);"><i
+                            class="fab fa-amazon"></i> AMAZON</span>
+                    <span
+                        style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: rgba(255,255,255,0.25);"><i
+                            class="fab fa-google"></i> GOOGLE</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container grid grid-2" style="align-items: center;">
+                <div class="about-image reveal reveal-left flex-center" style="position: relative;">
+                    <div
+                        style="position: absolute; top: -20px; left: -20px; width: 120px; height: 120px; border-left: 2px solid var(--secondary-color); border-top: 2px solid var(--secondary-color); z-index: 1;">
+                    </div>
+                    <img src="assets/images/home2.webp" alt="Aether Design Studio"
+                        style="border-radius: 20px; width: 90%; border: 1px solid var(--card-border); position: relative; z-index: 2;">
+                    <div
+                        style="position: absolute; bottom: 20px; right: 20px; background: rgba(5,8,22,0.85); backdrop-filter: blur(10px); border: 1px solid var(--card-border); border-radius: 12px; padding: 20px; text-align: center; z-index: 3;">
+                        <span
+                            style="font-size: 2rem; font-weight: 700; color: var(--secondary-color); font-family: var(--font-heading);">10+</span>
+                        <p style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Years
+                            Experience</p>
+                    </div>
+                </div>
+                <div class="about-content reveal reveal-right">
+                    <span class="section-tag">Who We Are</span>
+                    <h2 class="section-title">We craft digital masterpieces for <span>visionary leaders</span>.</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 25px; font-size: 1.05rem;">
+                        AETHER is an independent creative studio operating at the intersection of aesthetic beauty,
+                        technological sophistication, and user delight. We believe every brand deserves a distinct
+                        digital canvas.
+                    </p>
+                    <p style="color: var(--text-muted); margin-bottom: 35px;">
+                        By merging strategic consultation, beautiful typography, immersive layouts, and lightning-fast
+                        animations, we transform static corporate messages into vibrant, unforgettable user journeys.
+                    </p>
+                    <a href="about.html" class="btn btn-outline">Our Origin Story</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Preview Section -->
+        <section id="services" class="services"
+            style="background: rgba(255,255,255,0.01); border-top: 1px solid var(--card-border);">
+            <div class="container">
+                <div class="section-header reveal reveal-up">
+                    <span class="section-tag">What We Deliver</span>
+                    <h2 class="section-title">Innovative services built to <span>disrupt markets</span>.</h2>
+                    <p class="section-desc">Our multi-disciplinary teams leverage elite methodologies to deliver
+                        scalable, responsive solutions.</p>
+                </div>
+
+                <div class="grid grid-3" style="margin-bottom: 50px;">
+                    <div class="card reveal reveal-up hover-glow">
+                        <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h3 style="font-size: 1.4rem; margin-bottom: 15px;">Bespoke Web Engineering</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">Custom responsive
+                            websites, complex architectures, database systems, and lightning-fast load times.</p>
+                        <a href="services.html"
+                            style="color: var(--secondary-color); font-size: 0.9rem; font-weight: 600;">Learn More <i
+                                class="fas fa-arrow-right" style="margin-left: 5px;"></i></a>
+                    </div>
+
+                    <div class="card reveal reveal-up hover-glow" style="animation-delay: 0.2s;">
+                        <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h3 style="font-size: 1.4rem; margin-bottom: 15px;">Mobile Applications</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">Native iOS and
+                            Android applications designed with smooth micro-interactions and performance optimization.
+                        </p>
+                        <a href="services.html"
+                            style="color: var(--secondary-color); font-size: 0.9rem; font-weight: 600;">Learn More <i
+                                class="fas fa-arrow-right" style="margin-left: 5px;"></i></a>
+                    </div>
+
+                    <div class="card reveal reveal-up hover-glow" style="animation-delay: 0.4s;">
+                        <div class="card-icon"><i class="fas fa-bezier-curve"></i></div>
+                        <h3 style="font-size: 1.4rem; margin-bottom: 15px;">Immersive UI/UX Design</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">Immersive
+                            interactive prototypes, complex vector interfaces, wireframes, and deep cognitive usability
+                            audits.</p>
+                        <a href="services.html"
+                            style="color: var(--secondary-color); font-size: 0.9rem; font-weight: 600;">Learn More <i
+                                class="fas fa-arrow-right" style="margin-left: 5px;"></i></a>
+                    </div>
+                    <div class="card reveal reveal-up hover-glow" style="animation-delay: 0.5s;">
+                        <div class="card-icon"><i class="fas fa-robot"></i></div>
+                        <h3 style="font-size: 1.4rem; margin-bottom: 15px;">AI & Automation</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">
+                            Intelligent AI-powered workflows, chatbot integration, business automation, predictive
+                            analytics, and smart digital solutions.
+                        </p>
+                        <a href="services.html"
+                            style="color: var(--secondary-color); font-size: 0.9rem; font-weight: 600;">
+                            Learn More <i class="fas fa-arrow-right" style="margin-left: 5px;"></i>
+                        </a>
+                    </div>
+
+                    <div class="card reveal reveal-up hover-glow" style="animation-delay: 0.6s;">
+                        <div class="card-icon"><i class="fas fa-cloud"></i></div>
+                        <h3 style="font-size: 1.4rem; margin-bottom: 15px;">Cloud & DevOps</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">
+                            Secure cloud infrastructure, CI/CD automation, scalable deployments, containerization, and
+                            performance optimization.
+                        </p>
+                        <a href="services.html"
+                            style="color: var(--secondary-color); font-size: 0.9rem; font-weight: 600;">
+                            Learn More <i class="fas fa-arrow-right" style="margin-left: 5px;"></i>
+                        </a>
+                    </div>
+
+                    <div class="card reveal reveal-up hover-glow" style="animation-delay: 0.7s;">
+                        <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3 style="font-size: 1.4rem; margin-bottom: 15px;">Cybersecurity Solutions</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">
+                            Advanced threat protection, vulnerability assessments, security monitoring, encryption, and
+                            enterprise-grade cyber defense.
+                        </p>
+                        <a href="services.html"
+                            style="color: var(--secondary-color); font-size: 0.9rem; font-weight: 600;">
+                            Learn More <i class="fas fa-arrow-right" style="margin-left: 5px;"></i>
+                        </a>
+                    </div>
+
+
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section id="why-choose-us">
+            <div class="container grid grid-2" style="align-items: center;">
+                <div class="reveal reveal-left">
+                    <span class="section-tag">Why Digital agency</span>
+                    <h2 class="section-title">Engineered for quality, <span>designed for growth</span>.</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 35px;">
+                        We combine strategy, design, and development to create robust systems that not only look
+                        spectacular but drive business outcomes and customer retention.
+                    </p>
+
+                    <div style="display: flex; flex-direction: column; gap: 25px;">
+                        <div style="display: flex; gap: 15px; align-items: flex-start;">
+                            <div
+                                style="width: 32px; height: 32px; border-radius: 50%; background: rgba(6, 182, 212, 0.1); display: inline-flex; justify-content: center; align-items: center; color: var(--secondary-color); font-size: 0.9rem; border: 1px solid rgba(6,182,212,0.2);">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 1.1rem; margin-bottom: 5px;">Award Winning Talent</h4>
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Our team consists of
+                                    internationally acclaimed creators with decades of combined execution.</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 15px; align-items: flex-start;">
+                            <div
+                                style="width: 32px; height: 32px; border-radius: 50%; background: rgba(6, 182, 212, 0.1); display: inline-flex; justify-content: center; align-items: center; color: var(--secondary-color); font-size: 0.9rem; border: 1px solid rgba(6,182,212,0.2);">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 1.1rem; margin-bottom: 5px;">Custom Crafted Code</h4>
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Zero templating or generic
+                                    builders. Every line of code is handwritten for absolute optimization.</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 15px; align-items: flex-start;">
+                            <div
+                                style="width: 32px; height: 32px; border-radius: 50%; background: rgba(6, 182, 212, 0.1); display: inline-flex; justify-content: center; align-items: center; color: var(--secondary-color); font-size: 0.9rem; border: 1px solid rgba(6,182,212,0.2);">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 1.1rem; margin-bottom: 5px;">Client-First Communication</h4>
+                                <p style="color: var(--text-muted); font-size: 0.9rem;">Direct access to product
+                                    managers via dedicated channels with daily progress summaries.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal reveal-right"
+                    style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                    <div class="card flex-center" style="flex-direction: column; text-align: center; height: 200px;">
+                        <span
+                            style="font-size: 2.8rem; font-family: var(--font-heading); font-weight: 700; color: var(--secondary-color);"
+                            class="counter-val" data-target="99">0</span>
+                        <p
+                            style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; margin-top: 5px;">
+                            Success Rate %</p>
+                    </div>
+                    <div class="card flex-center" style="flex-direction: column; text-align: center; height: 200px;">
+                        <span
+                            style="font-size: 2.8rem; font-family: var(--font-heading); font-weight: 700; color: var(--primary-color);"
+                            class="counter-val" data-target="150">0</span>
+                        <p
+                            style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; margin-top: 5px;">
+                            Projects Launched</p>
+                    </div>
+                    <div class="card flex-center" style="flex-direction: column; text-align: center; height: 200px;">
+                        <span
+                            style="font-size: 2.8rem; font-family: var(--font-heading); font-weight: 700; color: var(--accent-color);"
+                            class="counter-val" data-target="45">0</span>
+                        <p
+                            style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; margin-top: 5px;">
+                            Global Awards</p>
+                    </div>
+                    <div class="card flex-center" style="flex-direction: column; text-align: center; height: 200px;">
+                        <span
+                            style="font-size: 2.8rem; font-family: var(--font-heading); font-weight: 700; color: var(--text-white);"
+                            class="counter-val" data-target="24">0</span>
+                        <p
+                            style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; margin-top: 5px;">
+                            Support hours/7</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Process -->
+        <section id="process"
+            style="background: rgba(255,255,255,0.01); border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border);">
+            <div class="container">
+                <div class="section-header reveal reveal-up">
+                    <span class="section-tag">How We Work</span>
+                    <h2 class="section-title">The pathway to <span>excellence</span>.</h2>
+                    <p class="section-desc">A refined structural approach designed to take your concept from brief to
+                        execution seamlessly.</p>
+                </div>
+
+                <div class="grid grid-4">
+                    <div class="card reveal reveal-up" style="padding: 30px;">
+                        <div
+                            style="font-size: 3rem; font-weight: 700; color: rgba(255,255,255,0.05); font-family: var(--font-heading); margin-bottom: 15px;">
+                            01</div>
+                        <h4 style="font-size: 1.25rem; margin-bottom: 10px;">Discovery & Strategy</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">We sit down to understand your business
+                            objectives, audience expectations, and operational bottlenecks.</p>
+                    </div>
+                    <div class="card reveal reveal-up" style="padding: 30px; animation-delay: 0.15s;">
+                        <div
+                            style="font-size: 3rem; font-weight: 700; color: rgba(255,255,255,0.05); font-family: var(--font-heading); margin-bottom: 15px;">
+                            02</div>
+                        <h4 style="font-size: 1.25rem; margin-bottom: 10px;">Design & Prototyping</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">We generate complete immersive UI
+                            wireframes, luxury aesthetic mockups, and interactive click-paths.</p>
+                    </div>
+                    <div class="card reveal reveal-up" style="padding: 30px; animation-delay: 0.3s;">
+                        <div
+                            style="font-size: 3rem; font-weight: 700; color: rgba(255,255,255,0.05); font-family: var(--font-heading); margin-bottom: 15px;">
+                            03</div>
+                        <h4 style="font-size: 1.25rem; margin-bottom: 10px;">Bespoke Engineering</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Our software division handles standard
+                            compilation, deployment structures, and database optimization.</p>
+                    </div>
+                    <div class="card reveal reveal-up" style="padding: 30px; animation-delay: 0.45s;">
+                        <div
+                            style="font-size: 3rem; font-weight: 700; color: rgba(255,255,255,0.05); font-family: var(--font-heading); margin-bottom: 15px;">
+                            04</div>
+                        <h4 style="font-size: 1.25rem; margin-bottom: 10px;">Quality & Launch</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Following unit validations, server
+                            stress trials, and SEO structuring, we push the button to launch.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Preview -->
+        <section id="portfolio-preview">
+            <div class="container">
+                <div class="flex-between reveal reveal-up" style="margin-bottom: 50px; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <span class="section-tag">Featured Works</span>
+                        <h2 class="section-title" style="margin-bottom: 0;">Case studies of <span>digital
+                                success</span>.</h2>
+                    </div>
+                    <a href="portfolio.html" class="btn btn-secondary">Explore Archive</a>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card reveal reveal-left hover-glow" style="padding: 0; overflow: hidden;">
+                        <img src="assets/images/home3.webp" alt="Aurelia Watch Platform"
+                            style="width: 100%; border-bottom: 1px solid var(--card-border);">
+                        <div style="padding: 40px;">
+                            <span
+                                style="font-size: 0.8rem; color: var(--secondary-color); text-transform: uppercase; letter-spacing: 2px;">E-Commerce
+                                / Luxury</span>
+                            <h3 style="font-size: 1.6rem; margin: 15px 0 10px 0;">Aurelia Horology</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">A immersive 3D
+                                watch customizer portal designed for an elite Swiss watchmaker.</p>
+                            <a href="portfolio.html" style="font-weight: 600; color: var(--text-white);">View Case Study
+                                <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="card reveal reveal-right hover-glow" style="padding: 0; overflow: hidden;">
+                        <img src="assets/images/home4.webp" alt="Novus Crypto Wallet"
+                            style="width: 100%; border-bottom: 1px solid var(--card-border);">
+                        <div style="padding: 40px;">
+                            <span
+                                style="font-size: 0.8rem; color: var(--primary-color); text-transform: uppercase; letter-spacing: 2px;">Fintech
+                                / Web3</span>
+                            <h3 style="font-size: 1.6rem; margin: 15px 0 10px 0;">Novus Wallet</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">Designing a
+                                next-generation crypto wallet app focused on clarity and security.</p>
+                            <a href="portfolio.html" style="font-weight: 600; color: var(--text-white);">View Case Study
+                                <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials"
+            style="background: rgba(255,255,255,0.01); border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border);">
+            <div class="container grid grid-2" style="align-items: center;">
+                <div class="reveal reveal-left">
+                    <span class="section-tag">Client Feedback</span>
+                    <h2 class="section-title">What our <span>partners say</span>.</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 30px;">
+                        We pride ourselves on long-term collaborations. Over 80% of our clients engage us for recurring
+                        product updates and design iterations.
+                    </p>
+                    <img src="assets/images/home5.webp" alt="Partner Testimonial"
+                        style="border-radius: 15px; width: 80px; height: 80px; object-fit: cover; border: 2px solid var(--primary-color); margin-bottom: 15px;">
+                    <h4 style="font-size: 1.15rem; margin-bottom: 2px;">Sophia Sterling</h4>
+                    <p style="font-size: 0.85rem; color: var(--secondary-color);">VP of Design, Aurelia Horology</p>
+                </div>
+
+                <div class="reveal reveal-right">
+                    <div class="card" style="position: relative;">
+                        <i class="fas fa-quote-left"
+                            style="font-size: 3rem; color: rgba(124, 58, 237, 0.1); position: absolute; top: 30px; left: 30px; z-index: 1;"></i>
+                        <p
+                            style="font-size: 1.25rem; font-style: italic; line-height: 1.7; color: var(--text-white); position: relative; z-index: 2; margin-bottom: 30px;">
+                            "AETHER delivered a custom storefront design that surpassed all expectations. The luxury
+                            watch customizer is an absolute highlight on our site, contributing to a 42% increase in
+                            customer checkout conversion within three months of deployment."
+                        </p>
+                        <div style="display: flex; gap: 8px; color: var(--accent-color);">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Preview -->
+        <section id="pricing">
+            <div class="container">
+                <div class="section-header reveal reveal-up">
+                    <span class="section-tag">Investment</span>
+                    <h2 class="section-title">Transparent packages, <span>no surprises</span>.</h2>
+                    <p class="section-desc">Flexible configurations designed to align with your digital requirements and
+                        growth velocities.</p>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card reveal reveal-up flex-between"
+                        style="flex-direction: column; align-items: stretch; min-height: 520px;">
+                        <div>
+                            <span
+                                style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Startup
+                                Plan</span>
+                            <div style="margin: 20px 0;">
+                                <span
+                                    style="font-size: 3.5rem; font-family: var(--font-heading); font-weight: 700;">$4,900</span>
+                                <span style="color: var(--text-muted); font-size: 0.95rem;">/ project</span>
+                            </div>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 25px;">Ideal for
+                                emerging brands needing a high-end web presence.</p>
+                            <ul
+                                style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 35px; font-size: 0.9rem; color: var(--text-muted);">
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Bespoke
+                                    Responsive Site</li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> 5 Landing Pages
+                                </li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Standard SEO
+                                    Optimization</li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> 3 Months
+                                    Maintenance</li>
+                            </ul>
+                        </div>
+                        <a href="pricing.html" class="btn btn-secondary" style="width: 100%;">Select Package</a>
+                    </div>
+
+                    <div class="card reveal reveal-up flex-between hover-glow"
+                        style="flex-direction: column; align-items: stretch; min-height: 520px; border-color: var(--primary-color); animation-delay: 0.15s;">
+                        <div>
+                            <div
+                                style="position: absolute; top: 20px; right: 20px; background: var(--primary-color); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                                Popular</div>
+                            <span
+                                style="font-size: 0.85rem; text-transform: uppercase; color: var(--secondary-color); font-weight: 600;">Elite
+                                Agency Package</span>
+                            <div style="margin: 20px 0;">
+                                <span
+                                    style="font-size: 3.5rem; font-family: var(--font-heading); font-weight: 700;">$9,500</span>
+                                <span style="color: var(--text-muted); font-size: 0.95rem;">/ project</span>
+                            </div>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 25px;">Perfect for
+                                growing businesses needing custom interactive integrations.</p>
+                            <ul
+                                style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 35px; font-size: 0.9rem; color: var(--text-muted);">
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Custom Web & App
+                                    Integrations</li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Up to 15 Pages
+                                </li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Advanced SEO &
+                                    Copywriting</li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> 6 Months
+                                    Technical Support</li>
+                            </ul>
+                        </div>
+                        <a href="pricing.html" class="btn btn-primary" style="width: 100%;">Select Package</a>
+                    </div>
+
+                    <div class="card reveal reveal-up flex-between"
+                        style="flex-direction: column; align-items: stretch; min-height: 520px; animation-delay: 0.3s;">
+                        <div>
+                            <span
+                                style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Enterprise
+                                Suite</span>
+                            <div style="margin: 20px 0;">
+                                <span
+                                    style="font-size: 3.5rem; font-family: var(--font-heading); font-weight: 700;">Custom</span>
+                            </div>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 25px;">Tailored design
+                                system, database scaling, AI automations, and custom dashboards.</p>
+                            <ul
+                                style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 35px; font-size: 0.9rem; color: var(--text-muted);">
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Unlimited Scale &
+                                    Pages</li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Dedicated Cloud
+                                    Architecture</li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Advanced AI
+                                    Automation Tools</li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> 24/7 SLA
+                                    Engineering Response</li>
+                            </ul>
+                        </div>
+                        <a href="contact.html" class="btn btn-secondary" style="width: 100%;">Inquire Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq"
+            style="background: rgba(255,255,255,0.01); border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border);">
+            <div class="container grid grid-2" style="align-items: flex-start;">
+                <div class="reveal reveal-left">
+                    <span class="section-tag">Frequently Asked Questions</span>
+                    <h2 class="section-title">Common queries <span>answered</span>.</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 30px;">
+                        Still have questions about our delivery times, technologies, and intellectual property? Feel
+                        free to contact our customer concierge at any time.
+                    </p>
+                    <a href="contact.html" class="btn btn-outline">Ask Custom Question</a>
+                </div>
+
+                <div class="reveal reveal-right" style="display: flex; flex-direction: column; gap: 15px;">
+                    <!-- FAQ Accordion Helper (handled via CSS/JS or HTML5 details tag for accessibility) -->
+                    <details class="card" style="padding: 25px; cursor: pointer;">
+                        <summary
+                            style="font-weight: 600; font-family: var(--font-heading); font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                            What technologies do you use? <i class="fas fa-plus"
+                                style="font-size: 0.9rem; color: var(--secondary-color);"></i>
+                        </summary>
+                        <p style="color: var(--text-muted); margin-top: 15px; font-size: 0.95rem;">
+                            We craft software with clean HTML5/CSS3, raw JavaScript, Node.js, and advanced frameworks
+                            like React, Next.js, and Python. We choose technologies based on the specific speed,
+                            accessibility, and architectural demands of your project.
+                        </p>
+                    </details>
+
+                    <details class="card" style="padding: 25px; cursor: pointer;">
+                        <summary
+                            style="font-weight: 600; font-family: var(--font-heading); font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                            How long does a typical project take? <i class="fas fa-plus"
+                                style="font-size: 0.9rem; color: var(--secondary-color);"></i>
+                        </summary>
+                        <p style="color: var(--text-muted); margin-top: 15px; font-size: 0.95rem;">
+                            A premium bespoke website takes between 6 to 10 weeks depending on design complexity, API
+                            integrations, and validation iterations. Standard applications require 12 to 16 weeks from
+                            discovery to deployment.
+                        </p>
+                    </details>
+
+                    <details class="card" style="padding: 25px; cursor: pointer;">
+                        <summary
+                            style="font-weight: 600; font-family: var(--font-heading); font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                            Do I own the source code and designs? <i class="fas fa-plus"
+                                style="font-size: 0.9rem; color: var(--secondary-color);"></i>
+                        </summary>
+                        <p style="color: var(--text-muted); margin-top: 15px; font-size: 0.95rem;">
+                            Absolutely. Once all balances are settled, you gain full, exclusive ownership of all vector
+                            designs, graphic assets, structural files, and compiled codebases. We deliver this packaged
+                            via Git repositories.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section id="cta" style="padding: 120px 0; overflow: hidden; position: relative;">
+            <div class="glow-orb glow-3"></div>
+            <div class="container reveal reveal-zoom card text-center"
+                style="padding: 80px 40px; background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, rgba(5,8,22,0.85) 100%); border-color: var(--primary-color); text-align: center;">
+                <span class="section-tag" style="margin-bottom: 20px;">Launch Your Future</span>
+                <h2 style="font-size: 3.5rem; line-height: 1.2; margin-bottom: 25px; font-family: var(--font-heading);">
+                    Ready to build a digital <br>
+                    <span>masterpiece?</span>
+                </h2>
+                <p
+                    style="color: var(--text-muted); font-size: 1.15rem; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    We are currently accepting a limited number of clients for the upcoming fiscal quarter. Reserve a
+                    strategy consultation with our digital engineers today.
+                </p>
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <a href="contact.html" class="btn btn-primary">Start Your Journey</a>
+                    <a href="services.html" class="btn btn-secondary">Explore Offerings</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- --- FOOTER --- -->
+    <footer class="footer">
+        <div class="container footer-top grid grid-4">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <a href="index.html" class="logo-text">
+                        <img src="assets/logo/logo.webp" alt="Aether Logo">
+
+                    </a>
+                </div>
+                <p class="footer-desc">Sculpting luxury digital architectures, brand interfaces, and high-performance
+                    software systems.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html" class="footer-link"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="portfolio.html" class="footer-link"><i class="fas fa-chevron-right"></i> Our
+                            Portfolio</a></li>
+                    <li><a href="pricing.html" class="footer-link"><i class="fas fa-chevron-right"></i> Pricing
+                            Plans</a></li>
+                    <li><a href="team.html" class="footer-link"><i class="fas fa-chevron-right"></i> Elite Team</a></li>
+                    <li><a href="careers.html" class="footer-link"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                    <li><a href="blog.html" class="footer-link"><i class="fas fa-chevron-right"></i> Tech Blog</a></li>
+                </ul>
+            </div>
+            <!-- COLUMN 3: CONTACT INFORMATION -->
+            <div>
+                <h3 class="footer-title">Contact Us</h3>
+                <ul class="footer-links contact-info-list" style="display: flex; flex-direction: column; gap: 15px;">
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-envelope" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Email</span>
+                            <a href="mailto:stackly@digitalagency.com"
+                                class="hover-underline">stackly@digitalagency.com</a>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-phone" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Phone</span>
+                            <a href="tel:+919678208270" class="hover-underline">+91 96782 08270</a>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-map-marker-alt" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Address</span>
+                            <span>3rd Street, Chennai, 600048</span>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-clock" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Working
+                                Hours</span>
+                            <span>Monday - Saturday<br>9 AM - 6 PM</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h3 class="footer-title">Newsletter</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Join our elite circle of executives receiving
+                    design trends and web strategies.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your Email Address" required>
+                    <button class="newsletter-btn" type="submit" aria-label="Subscribe"><i
+                            class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <div class="container footer-bottom flex-center">
+            <p class="copyright">&copy; 2026 Stackly Digital Agency. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- --- JAVASCRIPT --- -->
+    <script src="js/script.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/login.js"></script>
+</body>
+
+</html>

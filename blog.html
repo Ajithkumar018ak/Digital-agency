@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog</title>
+    <meta name="description"
+        content="Read thoughts on luxury UI/UX design trends, vanilla CSS optimization, and custom software architectures from STACKLY's engineers.">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/preloader.css">
+    <link rel="stylesheet" href="css/login.css">
+    <script src="js/preloader.js" defer></script>
+    <style>
+        .blog-container {
+            display: grid;
+            grid-template-columns: 2.5fr 1fr;
+            gap: 40px;
+        }
+
+        .blog-card {
+            padding: 0 !important;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card-img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .blog-card-body {
+            padding: 30px;
+        }
+
+        .blog-meta {
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .blog-title {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .sidebar-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar-title {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .sidebar-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 30px;
+            height: 2px;
+            background: var(--secondary-color);
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag-item {
+            font-size: 0.8rem;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+        }
+
+        .tag-item:hover {
+            border-color: var(--secondary-color);
+            color: var(--text-white);
+        }
+
+        @media screen and (max-width: 1024px) {
+            .blog-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <!-- --- HEADER / NAVBAR --- -->
+    <header id="header" class="header">
+        <div class="container nav-container flex-between">
+            <a href="index.html" class="logo-text">
+                <img src="assets/logo/logo.webp" alt="Stackly Logo" loading="lazy">
+
+            </a>
+
+            <nav class="nav-menu">
+                <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+                <div class="nav-item"><a href="about.html" class="nav-link">About</a></div>
+                <div class="nav-item"><a href="services.html" class="nav-link">Services</a></div>
+                <div class="nav-item"><a href="portfolio.html" class="nav-link">Portfolio</a></div>
+                <div class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></div>
+                <div class="nav-item"><a href="team.html" class="nav-link">Team</a></div>
+                <div class="nav-item"><a href="careers.html" class="nav-link">Careers</a></div>
+                <div class="nav-item"><a href="blog.html" class="nav-link">Blog</a></div>
+                <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
+                <div class="nav-item"><a href="index.html#faq" class="nav-link">FAQ</a></div>
+            </nav>
+
+            <div class="nav-btn" style="display: flex; gap: 15px; align-items: center;">
+                <a href="login.html" class="btn-login">Login</a>
+                <a href="contact.html" class="btn btn-primary" style="padding: 10px 22px; font-size: 0.85rem;">Let's
+                    Talk</a>
+            </div>
+
+            <button id="hamburger" class="hamburger" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- --- MOBILE NAV FULLSCREEN --- -->
+    <div id="mobile-nav" class="mobile-nav">
+        <div class="mobile-menu">
+            <div class="mobile-item"><a href="index.html" class="mobile-link">Home</a></div>
+            <div class="mobile-item"><a href="about.html" class="mobile-link">About</a></div>
+            <div class="mobile-item"><a href="services.html" class="mobile-link">Services</a></div>
+            <div class="mobile-item"><a href="portfolio.html" class="mobile-link">Portfolio</a></div>
+            <div class="mobile-item"><a href="pricing.html" class="mobile-link">Pricing</a></div>
+            <div class="mobile-item"><a href="team.html" class="mobile-link">Team</a></div>
+            <div class="mobile-item"><a href="careers.html" class="mobile-link">Careers</a></div>
+            <div class="mobile-item"><a href="blog.html" class="mobile-link">Blog</a></div>
+            <div class="mobile-item"><a href="contact.html" class="mobile-link">Contact</a></div>
+            <div class="mobile-item"><a href="index.html#faq" class="mobile-link">FAQ</a></div>
+            <div class="mobile-item"><a href="login.html" class="mobile-link">Login</a></div>
+
+        </div>
+
+    </div>
+
+    <!-- --- MAIN CONTENT --- -->
+    <main>
+
+        <!-- Subpage Hero Banner -->
+        <section class="subpage-hero">
+            <img src="assets/images/blog1.webp" alt="Aether News" class="subpage-hero-img" loading="lazy">
+            <div class="container subpage-hero-content">
+                <div class="section-tag">Insights & Ideas</div>
+                <h1 class="subpage-hero-title">The <span>Aether Blog</span></h1>
+                <div class="breadcrumbs">
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right" style="font-size: 0.7rem; align-self: center;"></i>
+                    <span>Blog</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Hub Layout -->
+        <section id="blog-hub">
+            <div class="container blog-container">
+
+                <!-- Articles Column -->
+                <div style="display: flex; flex-direction: column; gap: 40px;">
+
+                    <!-- Featured Article -->
+                    <div class="card blog-card hover-glow reveal reveal-up" style="padding: 0;">
+                        <img src="assets/images/b1 (2).webp" alt="Featured Article Layout"
+                            style="width: 100%; height: 380px; object-fit: cover; border-bottom: 1px solid var(--card-border);"
+                            loading="lazy">
+                        <div class="blog-card-body" style="padding: 40px;">
+                            <div class="blog-meta">
+                                <span><i class="far fa-calendar"></i> July 6, 2026</span>
+                                <span><i class="far fa-user"></i> Lars Sterling</span>
+                                <span><i class="far fa-folder"></i> UX / Strategy</span>
+                            </div>
+                            <h2 style="font-size: 1.8rem; margin-bottom: 15px; font-family: var(--font-heading);"><a
+                                    href="#">Sculpting Conversion: The Power of Immersive UI Systems in luxury
+                                    e-Commerce</a></h2>
+                            <p style="color: var(--text-muted); margin-bottom: 25px;">
+                                A detailed engineering analysis on how micro-interactions, canvas-based custom
+                                configurators, and typographic styling variables increase user sessions and checkout
+                                metrics.
+                            </p>
+                            <a href="#" class="btn btn-outline"
+                                style="align-self: flex-start; padding: 10px 20px; font-size: 0.85rem;">Read Full
+                                Analysis</a>
+                        </div>
+                    </div>
+
+                    <!-- Grid of Sub-Articles -->
+                    <div class="grid grid-2">
+                        <!-- Post 1 -->
+                        <div class="card blog-card reveal reveal-up hover-glow">
+                            <img src="assets/images/b1.webp" alt="CSS code blocks" class="blog-card-img" loading="lazy">
+                            <div class="blog-card-body">
+                                <div class="blog-meta">
+                                    <span>July 2, 2026</span>
+                                    <span>Code</span>
+                                </div>
+                                <h3 class="blog-title"><a href="#">Optimizing Paint Cycles for Smooth CSS Animations</a>
+                                </h3>
+                                <p
+                                    style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; min-height: 70px;">
+                                    How avoiding layout repaints and sticking to transform/opacity boosts CSS speed.</p>
+                                <a href="#"
+                                    style="font-weight:600; color: var(--secondary-color); font-size:0.85rem;">Read
+                                    Article</a>
+                            </div>
+                        </div>
+
+                        <!-- Post 2 -->
+                        <div class="card blog-card reveal reveal-up hover-glow" style="animation-delay: 0.15s;">
+                            <img src="assets/images/b2.webp" alt="Figma templates" class="blog-card-img" loading="lazy">
+                            <div class="blog-card-body">
+                                <div class="blog-meta">
+                                    <span>June 28, 2026</span>
+                                    <span>Design</span>
+                                </div>
+                                <h3 class="blog-title"><a href="#">Minimal Typography: Less Ink, More Impact</a></h3>
+                                <p
+                                    style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; min-height: 70px;">
+                                    Why premium sites are ditching image clutter and letting font pairings speak.</p>
+                                <a href="#"
+                                    style="font-weight:600; color: var(--secondary-color); font-size:0.85rem;">Read
+                                    Article</a>
+                            </div>
+                        </div>
+
+
+
+
+
+                        <!-- Post 3 -->
+                        <div class="card blog-card reveal reveal-up hover-glow">
+                            <img src="assets/images/b3.webp" alt="Server clusters diagram" class="blog-card-img"
+                                loading="lazy">
+                            <div class="blog-card-body">
+                                <div class="blog-meta">
+                                    <span>June 20, 2026</span>
+                                    <span>Ops</span>
+                                </div>
+                                <h3 class="blog-title"><a href="#">Decentralized Database Syncing at Edge Speed</a></h3>
+                                <p
+                                    style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; min-height: 70px;">
+                                    Structuring server clusters globally to load customer databases instantly.</p>
+                                <a href="#"
+                                    style="font-weight:600; color: var(--secondary-color); font-size:0.85rem;">Read
+                                    Article</a>
+                            </div>
+                        </div>
+
+                        <!-- Post 4 -->
+                        <div class="card blog-card reveal reveal-up hover-glow" style="animation-delay: 0.15s;">
+                            <img src="assets/images/b4.webp" alt="AI coding helper visual" class="blog-card-img"
+                                loading="lazy">
+                            <div class="blog-card-body">
+                                <div class="blog-meta">
+                                    <span>June 15, 2026</span>
+                                    <span>AI</span>
+                                </div>
+                                <h3 class="blog-title"><a href="#">LLM Web Agents: Scripting Custom Database Hooks</a>
+                                </h3>
+                                <p
+                                    style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; min-height: 70px;">
+                                    Leveraging semantic intelligence hooks to automate manual data pipeline tasks.</p>
+                                <a href="#"
+                                    style="font-weight:600; color: var(--secondary-color); font-size:0.85rem;">Read
+                                    Article</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Column -->
+                <aside class="reveal reveal-right">
+
+                    <!-- Search Widget -->
+                    <div class="sidebar-section">
+                        <h4 class="sidebar-title">Search Articles</h4>
+                        <div style="position: relative; margin-top: 15px;">
+                            <input type="text" class="form-control" placeholder="Type keyword..."
+                                style="padding-right: 40px;">
+                            <i class="fas fa-search"
+                                style="position: absolute; right: 15px; top: 18px; color: var(--text-muted);"></i>
+                        </div>
+                    </div>
+
+                    <!-- Categories Widget -->
+                    <div class="sidebar-section">
+                        <h4 class="sidebar-title">Categories</h4>
+                        <ul
+                            style="display: flex; flex-direction: column; gap: 12px; margin-top: 15px; font-size: 0.95rem;">
+                            <li class="flex-between"><a href="#" style="color: var(--text-muted);">Web Engineering</a>
+                                <span style="color: var(--secondary-color); font-weight:600;">(14)</span>
+                            </li>
+                            <li class="flex-between"><a href="#" style="color: var(--text-muted);">Luxury Design</a>
+                                <span style="color: var(--secondary-color); font-weight:600;">(22)</span>
+                            </li>
+                            <li class="flex-between"><a href="#" style="color: var(--text-muted);">AI Automation</a>
+                                <span style="color: var(--secondary-color); font-weight:600;">(8)</span>
+                            </li>
+                            <li class="flex-between"><a href="#" style="color: var(--text-muted);">SEO Strategy</a>
+                                <span style="color: var(--secondary-color); font-weight:600;">(6)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Tag Cloud Widget -->
+                    <div class="sidebar-section">
+                        <h4 class="sidebar-title">Tags</h4>
+                        <div class="tag-cloud" style="margin-top: 15px;">
+                            <a href="#" class="tag-item">React</a>
+                            <a href="#" class="tag-item">Figma</a>
+                            <a href="#" class="tag-item">CSS</a>
+                            <a href="#" class="tag-item">Node.js</a>
+                            <a href="#" class="tag-item">SLA</a>
+                            <a href="#" class="tag-item">Web3</a>
+                            <a href="#" class="tag-item">Luxury</a>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- --- FOOTER --- -->
+    <footer class="footer">
+        <div class="container footer-top grid grid-4">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <a href="index.html" class="logo-text">
+                        <img src="assets/logo/logo.webp" alt="Aether Logo">
+
+                    </a>
+                </div>
+                <p class="footer-desc">Sculpting luxury digital architectures, brand interfaces, and high-performance
+                    software systems.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html" class="footer-link"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="portfolio.html" class="footer-link"><i class="fas fa-chevron-right"></i> Our
+                            Portfolio</a></li>
+                    <li><a href="pricing.html" class="footer-link"><i class="fas fa-chevron-right"></i> Pricing
+                            Plans</a></li>
+                    <li><a href="team.html" class="footer-link"><i class="fas fa-chevron-right"></i> Elite Team</a></li>
+                    <li><a href="careers.html" class="footer-link"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                    <li><a href="blog.html" class="footer-link"><i class="fas fa-chevron-right"></i> Tech Blog</a></li>
+                </ul>
+            </div>
+            <!-- COLUMN 3: CONTACT INFORMATION -->
+            <div>
+                <h3 class="footer-title">Contact Us</h3>
+                <ul class="footer-links contact-info-list" style="display: flex; flex-direction: column; gap: 15px;">
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-envelope" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Email</span>
+                            <a href="mailto:stackly@digitalagency.com"
+                                class="hover-underline">stackly@digitalagency.com</a>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-phone" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Phone</span>
+                            <a href="tel:+919678208270" class="hover-underline">+91 96782 08270</a>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-map-marker-alt" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Address</span>
+                            <span>3rd Street, Chennai, 600048</span>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-clock" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Working
+                                Hours</span>
+                            <span>Monday - Saturday<br>9 AM - 6 PM</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h3 class="footer-title">Newsletter</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Join our elite circle of executives receiving
+                    design trends and web strategies.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your Email Address" required>
+                    <button class="newsletter-btn" type="submit" aria-label="Subscribe"><i
+                            class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <div class="container footer-bottom flex-center">
+            <p class="copyright">&copy; 2026 Stackly Digital Agency. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- --- JAVASCRIPT --- -->
+    <script src="js/script.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/validation.js"></script>
+</body>
+
+</html>

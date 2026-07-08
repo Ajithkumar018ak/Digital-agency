@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing</title>
+    <meta name="description"
+        content="Compare pricing plans for custom website design, native app development, enterprise scaling, and AI automations. Flexible plans with transparent invoicing.">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/preloader.css">
+    <link rel="stylesheet" href="css/login.css">
+    <script src="js/preloader.js" defer></script>
+    <style>
+        .billing-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 3px;
+            bottom: 3px;
+            background-color: var(--secondary-color);
+            transition: .4s;
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--secondary-glow);
+        }
+
+        input:checked+.toggle-slider:before {
+            transform: translateX(26px);
+            background-color: var(--primary-color);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .billing-label {
+            font-family: var(--font-body);
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+        }
+
+        .billing-label.active {
+            color: var(--text-white);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 60px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 20px;
+            border-bottom: 1px solid var(--card-border);
+            text-align: center;
+        }
+
+        .comparison-table th {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .comparison-table td:first-child,
+        .comparison-table th:first-child {
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .comparison-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <!-- --- HEADER / NAVBAR --- -->
+    <header id="header" class="header">
+        <div class="container nav-container flex-between">
+            <a href="index.html" class="logo-text">
+                <img src="assets/logo/logo.webp" alt="Stackly Logo" loading="lazy">
+
+            </a>
+
+            <nav class="nav-menu">
+                <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+                <div class="nav-item"><a href="about.html" class="nav-link">About</a></div>
+                <div class="nav-item"><a href="services.html" class="nav-link">Services</a></div>
+                <div class="nav-item"><a href="portfolio.html" class="nav-link">Portfolio</a></div>
+                <div class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></div>
+                <div class="nav-item"><a href="team.html" class="nav-link">Team</a></div>
+                <div class="nav-item"><a href="careers.html" class="nav-link">Careers</a></div>
+                <div class="nav-item"><a href="blog.html" class="nav-link">Blog</a></div>
+                <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
+                <div class="nav-item"><a href="index.html#faq" class="nav-link">FAQ</a></div>
+            </nav>
+
+            <div class="nav-btn" style="display: flex; gap: 15px; align-items: center;">
+                <a href="login.html" class="btn-login">Login</a>
+                <a href="contact.html" class="btn btn-primary" style="padding: 10px 22px; font-size: 0.85rem;">Let's
+                    Talk</a>
+            </div>
+
+            <button id="hamburger" class="hamburger" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- --- MOBILE NAV FULLSCREEN --- -->
+    <div id="mobile-nav" class="mobile-nav">
+        <div class="mobile-menu">
+            <div class="mobile-item"><a href="index.html" class="mobile-link">Home</a></div>
+            <div class="mobile-item"><a href="about.html" class="mobile-link">About</a></div>
+            <div class="mobile-item"><a href="services.html" class="mobile-link">Services</a></div>
+            <div class="mobile-item"><a href="portfolio.html" class="mobile-link">Portfolio</a></div>
+            <div class="mobile-item"><a href="pricing.html" class="mobile-link">Pricing</a></div>
+            <div class="mobile-item"><a href="team.html" class="mobile-link">Team</a></div>
+            <div class="mobile-item"><a href="careers.html" class="mobile-link">Careers</a></div>
+            <div class="mobile-item"><a href="blog.html" class="mobile-link">Blog</a></div>
+            <div class="mobile-item"><a href="contact.html" class="mobile-link">Contact</a></div>
+            <div class="mobile-item"><a href="index.html#faq" class="mobile-link">FAQ</a></div>
+            <div class="mobile-item"><a href="login.html" class="mobile-link">Login</a></div>
+
+        </div>
+
+    </div>
+
+    <!-- --- MAIN CONTENT --- -->
+    <main>
+
+        <!-- Subpage Hero Banner -->
+        <section class="subpage-hero">
+            <img src="assets/images/pricing.webp" alt="Aether Investment Plans" class="subpage-hero-img" loading="lazy">
+            <div class="container subpage-hero-content">
+                <div class="section-tag">Flexible Investment</div>
+                <h1 class="subpage-hero-title">Transparent <span>Pricing Models</span></h1>
+                <div class="breadcrumbs">
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right" style="font-size: 0.7rem; align-self: center;"></i>
+                    <span>Pricing</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toggle Switch & Pricing Plans -->
+        <section id="pricing-plans">
+            <div class="container">
+                <div class="section-header reveal reveal-up">
+                    <span class="section-tag">Packages</span>
+                    <h2 class="section-title">Invest in <span>quality digital products</span>.</h2>
+                    <p class="section-desc">Toggle billing frequency to lock in long-term retainer discounts or project
+                        scopes.</p>
+                </div>
+
+                <!-- Toggle -->
+                <div class="billing-toggle reveal reveal-up">
+                    <span id="label-monthly" class="billing-label active">Monthly billing</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="billing-switch">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span id="label-annual" class="billing-label">Annual retainer <span
+                            style="color: var(--secondary-color); font-size: 0.8rem; background: rgba(6,182,212,0.1); padding: 2px 8px; border-radius: 12px; margin-left: 5px;">Save
+                            20%</span></span>
+                </div>
+
+                <!-- Cards -->
+                <div class="grid grid-3">
+
+                    <!-- Starter Card -->
+                    <div class="card reveal reveal-up flex-between"
+                        style="flex-direction: column; align-items: stretch; min-height: 550px;">
+                        <div>
+                            <span
+                                style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Startup
+                                Plan</span>
+                            <div style="margin: 25px 0;">
+                                <span class="price-val"
+                                    style="font-size: 3.5rem; font-family: var(--font-heading); font-weight: 700;"
+                                    data-monthly="$4,900" data-annual="$3,920">$4,900</span>
+                                <span class="price-period" style="color: var(--text-muted); font-size: 0.95rem;">/
+                                    project</span>
+                            </div>
+                            <img src="assets/images/pricing1.webp" alt="Web Startup"
+                                style="width: 100%; border-radius: 10px; margin-bottom: 20px; border: 1px solid var(--card-border); height: 120px; object-fit: cover;"
+                                loading="lazy">
+                            <ul
+                                style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 35px; font-size: 0.9rem; color: var(--text-muted);">
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Bespoke
+                                    Responsive Site</li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Up to 5 Pages
+                                </li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Standard SEO
+                                    Schema</li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> 3 Months Tech
+                                    Support</li>
+                            </ul>
+                        </div>
+                        <a href="contact.html" class="btn btn-secondary" style="width: 100%;">Select Package</a>
+                    </div>
+
+                    <!-- Growth Card -->
+                    <div class="card reveal reveal-up flex-between hover-glow"
+                        style="flex-direction: column; align-items: stretch; min-height: 550px; border-color: var(--primary-color); animation-delay: 0.15s;">
+                        <div>
+                            <div
+                                style="position: absolute; top: 20px; right: 20px; background: var(--primary-color); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                                Recommended</div>
+                            <span
+                                style="font-size: 0.85rem; text-transform: uppercase; color: var(--secondary-color); font-weight: 600;">Elite
+                                Agency Package</span>
+                            <div style="margin: 25px 0;">
+                                <span class="price-val"
+                                    style="font-size: 3.5rem; font-family: var(--font-heading); font-weight: 700;"
+                                    data-monthly="$9,500" data-annual="$7,600">$9,500</span>
+                                <span class="price-period" style="color: var(--text-muted); font-size: 0.95rem;">/
+                                    project</span>
+                            </div>
+                            <img src="assets/images/pricing2.webp" alt="App Growth"
+                                style="width: 100%; border-radius: 10px; margin-bottom: 20px; border: 1px solid var(--card-border); height: 120px; object-fit: cover;"
+                                loading="lazy">
+                            <ul
+                                style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 35px; font-size: 0.9rem; color: var(--text-muted);">
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Custom Web & App
+                                    Integrations</li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Up to 15 Pages
+                                </li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Advanced SEO &
+                                    Custom Copy</li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> 6 Months Support
+                                    & SLA</li>
+                            </ul>
+                        </div>
+                        <a href="contact.html" class="btn btn-primary" style="width: 100%;">Select Package</a>
+                    </div>
+
+                    <!-- Enterprise Card -->
+                    <div class="card reveal reveal-up flex-between"
+                        style="flex-direction: column; align-items: stretch; min-height: 550px; animation-delay: 0.3s;">
+                        <div>
+                            <span
+                                style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Enterprise
+                                Suite</span>
+                            <div style="margin: 25px 0;">
+                                <span class="price-val"
+                                    style="font-size: 3.5rem; font-family: var(--font-heading); font-weight: 700;"
+                                    data-monthly="Custom" data-annual="Custom">Custom</span>
+                                <span class="price-period" style="color: var(--text-muted); font-size: 0.95rem;">/
+                                    project</span>
+                            </div>
+                            <img src="assets/images/pricing3.webp" alt="Enterprise Design"
+                                style="width: 100%; border-radius: 10px; margin-bottom: 20px; border: 1px solid var(--card-border); height: 120px; object-fit: cover;"
+                                loading="lazy">
+                            <ul
+                                style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 35px; font-size: 0.9rem; color: var(--text-muted);">
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Unlimited Scaling
+                                    & Pages</li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Dedicated Cloud
+                                    Architecture</li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> Advanced AI
+                                    Automation Tools</li>
+                                <li><i class="fas fa-check"
+                                        style="color: var(--secondary-color); margin-right: 8px;"></i> 24/7 SLA
+                                    Engineering Response</li>
+                            </ul>
+                        </div>
+                        <a href="contact.html" class="btn btn-secondary" style="width: 100%;">Inquire Enterprise</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Comparison Table -->
+        <section id="comparison"
+            style="background: rgba(255,255,255,0.01); border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border);">
+            <div class="container">
+                <div class="section-header reveal reveal-up">
+                    <span class="section-tag">Comparison Matrix</span>
+                    <h2 class="section-title">Plan features <span>under the microscope</span>.</h2>
+                    <p class="section-desc">A deep analysis of what tools, frameworks, and support scopes are configured
+                        for each investment plan.</p>
+                </div>
+
+                <div style="overflow-x: auto;" class="reveal reveal-up">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Operational Scope</th>
+                                <th>Startup Plan</th>
+                                <th>Elite Agency</th>
+                                <th>Enterprise Suite</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Bespoke design system files</td>
+                                <td><i class="fas fa-check" style="color: var(--secondary-color);"></i></td>
+                                <td><i class="fas fa-check" style="color: var(--secondary-color);"></i></td>
+                                <td><i class="fas fa-check" style="color: var(--secondary-color);"></i></td>
+                            </tr>
+                            <tr>
+                                <td>Database integrations & CMS</td>
+                                <td>Basic CMS</td>
+                                <td>Advanced database nodes</td>
+                                <td>Serverless multi-region syncs</td>
+                            </tr>
+                            <tr>
+                                <td>Responsive viewports</td>
+                                <td>5 break-points</td>
+                                <td>All viewports (320px-1920px)</td>
+                                <td>Custom layout resolutions</td>
+                            </tr>
+                            <tr>
+                                <td>SEO markup audits</td>
+                                <td>Standard Meta Setup</td>
+                                <td>Competitor analysis & structured data</td>
+                                <td>Continuous weekly schema monitoring</td>
+                            </tr>
+                            <tr>
+                                <td>AI workflow integrations</td>
+                                <td><i class="fas fa-minus" style="color: var(--text-muted);"></i></td>
+                                <td>Basic LLM scripts</td>
+                                <td>Custom model training & integrations</td>
+                            </tr>
+                            <tr>
+                                <td>Technical response SLA</td>
+                                <td>48 hours (Email)</td>
+                                <td>12 hours (Discord chat)</td>
+                                <td>15 minutes (Dedicated phone lines)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Retainer Support / FAQ section -->
+        <section id="support-service" style="padding-bottom: 100px;">
+            <div class="container grid grid-2" style="align-items: center;">
+                <div class="reveal reveal-left">
+                    <span class="section-tag">Concierge Retainers</span>
+                    <h2 class="section-title">Ongoing digital <span>maintenance</span>.</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 25px;">
+                        Need regular product updates, minor styling checks, graphic illustrations, or banner updates? We
+                        offer premium monthly support retainers commencing at $1,500/month.
+                    </p>
+                    <p style="color: var(--text-muted); margin-bottom: 30px;">
+                        This ensures you have immediate access to web engineers and layout designers without booking
+                        standard project discovery timelines.
+                    </p>
+                    <a href="contact.html" class="btn btn-outline">Learn About Retainers</a>
+                </div>
+                <div class="reveal reveal-right">
+                    <img src="assets/images/pricing4.webp" alt="Dedicated Support Team"
+                        style="border-radius: 20px; border: 1px solid var(--card-border); width: 100%;" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- --- FOOTER --- -->
+    <footer class="footer">
+        <div class="container footer-top grid grid-4">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <a href="index.html" class="logo-text">
+                        <img src="assets/logo/logo.webp" alt="Aether Logo">
+
+                    </a>
+                </div>
+                <p class="footer-desc">Sculpting luxury digital architectures, brand interfaces, and high-performance
+                    software systems.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html" class="footer-link"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="portfolio.html" class="footer-link"><i class="fas fa-chevron-right"></i> Our
+                            Portfolio</a></li>
+                    <li><a href="pricing.html" class="footer-link"><i class="fas fa-chevron-right"></i> Pricing
+                            Plans</a></li>
+                    <li><a href="team.html" class="footer-link"><i class="fas fa-chevron-right"></i> Elite Team</a></li>
+                    <li><a href="careers.html" class="footer-link"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                    <li><a href="blog.html" class="footer-link"><i class="fas fa-chevron-right"></i> Tech Blog</a></li>
+                </ul>
+            </div>
+            <!-- COLUMN 3: CONTACT INFORMATION -->
+            <div>
+                <h3 class="footer-title">Contact Us</h3>
+                <ul class="footer-links contact-info-list" style="display: flex; flex-direction: column; gap: 15px;">
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-envelope" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Email</span>
+                            <a href="mailto:stackly@digitalagency.com"
+                                class="hover-underline">stackly@digitalagency.com</a>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-phone" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Phone</span>
+                            <a href="tel:+919678208270" class="hover-underline">+91 96782 08270</a>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-map-marker-alt" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Address</span>
+                            <span>3rd Street, Chennai, 600048</span>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-clock" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Working
+                                Hours</span>
+                            <span>Monday - Saturday<br>9 AM - 6 PM</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h3 class="footer-title">Newsletter</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Join our elite circle of executives receiving
+                    design trends and web strategies.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your Email Address" required>
+                    <button class="newsletter-btn" type="submit" aria-label="Subscribe"><i
+                            class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <div class="container footer-bottom flex-center">
+            <p class="copyright">&copy; 2026 Stackly Digital Agency. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- --- JAVASCRIPT --- -->
+    <script src="js/script.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/validation.js"></script>
+</body>
+
+</html>

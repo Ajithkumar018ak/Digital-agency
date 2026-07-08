@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <meta name="description"
+        content="Browse STACKLY's portfolio of custom luxury websites, native fintech apps, and brand designs. Filter projects and read detailed case studies.">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/preloader.css">
+    <link rel="stylesheet" href="css/login.css">
+    <script src="js/preloader.js" defer></script>
+    <style>
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 10px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            color: var(--text-white);
+            border-color: var(--secondary-color);
+            background: rgba(6, 182, 212, 0.05);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            transition: var(--transition-smooth);
+        }
+
+        .portfolio-item.hidden {
+            display: none;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <!-- --- HEADER / NAVBAR --- -->
+    <header id="header" class="header">
+        <div class="container nav-container flex-between">
+            <a href="index.html" class="logo-text">
+                <img src="assets/logo/logo.webp" alt="Stackly Logo" loading="lazy">
+
+            </a>
+
+            <nav class="nav-menu">
+                <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+                <div class="nav-item"><a href="about.html" class="nav-link">About</a></div>
+                <div class="nav-item"><a href="services.html" class="nav-link">Services</a></div>
+                <div class="nav-item"><a href="portfolio.html" class="nav-link">Portfolio</a></div>
+                <div class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></div>
+                <div class="nav-item"><a href="team.html" class="nav-link">Team</a></div>
+                <div class="nav-item"><a href="careers.html" class="nav-link">Careers</a></div>
+                <div class="nav-item"><a href="blog.html" class="nav-link">Blog</a></div>
+                <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
+                <div class="nav-item"><a href="index.html#faq" class="nav-link">FAQ</a></div>
+            </nav>
+
+            <div class="nav-btn" style="display: flex; gap: 15px; align-items: center;">
+                <a href="login.html" class="btn-login">Login</a>
+                <a href="contact.html" class="btn btn-primary" style="padding: 10px 22px; font-size: 0.85rem;">Let's
+                    Talk</a>
+            </div>
+
+            <button id="hamburger" class="hamburger" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- --- MOBILE NAV FULLSCREEN --- -->
+    <div id="mobile-nav" class="mobile-nav">
+        <div class="mobile-menu">
+            <div class="mobile-item"><a href="index.html" class="mobile-link">Home</a></div>
+            <div class="mobile-item"><a href="about.html" class="mobile-link">About</a></div>
+            <div class="mobile-item"><a href="services.html" class="mobile-link">Services</a></div>
+            <div class="mobile-item"><a href="portfolio.html" class="mobile-link">Portfolio</a></div>
+            <div class="mobile-item"><a href="pricing.html" class="mobile-link">Pricing</a></div>
+            <div class="mobile-item"><a href="team.html" class="mobile-link">Team</a></div>
+            <div class="mobile-item"><a href="careers.html" class="mobile-link">Careers</a></div>
+            <div class="mobile-item"><a href="blog.html" class="mobile-link">Blog</a></div>
+            <div class="mobile-item"><a href="contact.html" class="mobile-link">Contact</a></div>
+            <div class="mobile-item"><a href="index.html#faq" class="mobile-link">FAQ</a></div>
+            <div class="mobile-item"><a href="login.html" class="mobile-link">Login</a></div>
+        </div>
+    </div>
+
+    <!-- --- MAIN CONTENT --- -->
+    <main>
+
+        <!-- Subpage Hero Banner -->
+        <section class="subpage-hero">
+            <img src="assets/images/portfolio.webp" alt="Aether Work" class="subpage-hero-img" loading="lazy">
+            <div class="container subpage-hero-content">
+                <div class="section-tag">Case Studies</div>
+                <h1 class="subpage-hero-title">Selected <span>Masterpieces</span></h1>
+                <div class="breadcrumbs">
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right" style="font-size: 0.7rem; align-self: center;"></i>
+                    <span>Portfolio</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Filtering & Grid -->
+        <section id="portfolio-archive">
+            <div class="container">
+
+                <!-- Filter Buttons -->
+                <div class="flex-center reveal reveal-up" style="gap: 15px; margin-bottom: 50px; flex-wrap: wrap;">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="dev">Development</button>
+                    <button class="filter-btn" data-filter="design">UI/UX Design</button>
+                    <button class="filter-btn" data-filter="fintech">Fintech & Web3</button>
+                    <button class="filter-btn" data-filter="brand">Luxury Branding</button>
+                </div>
+
+                <!-- Grid -->
+                <div class="portfolio-grid">
+
+                    <!-- Item 1 -->
+                    <div class="portfolio-item card hover-glow reveal reveal-up" data-category="design"
+                        style="padding: 0; overflow: hidden;">
+                        <img src="assets/images/p1.webp" alt="Swiss Horology storefront"
+                            style="width: 100%; border-bottom: 1px solid var(--card-border);" loading="lazy">
+                        <div style="padding: 40px;">
+                            <span
+                                style="font-size: 0.8rem; color: var(--secondary-color); text-transform: uppercase; letter-spacing: 2px;">E-Commerce
+                                / Design</span>
+                            <h3 style="font-size: 1.6rem; margin: 15px 0 10px 0;">Aurelia Horology</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">A sleek 3D
+                                watch customizer storefront designed to elevate premium brand engagement.</p>
+                            <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.85rem;">Read
+                                Case Study</a>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="portfolio-item card hover-glow reveal reveal-up" data-category="fintech"
+                        style="padding: 0; overflow: hidden; animation-delay: 0.15s;">
+                        <img src="assets/images/p2.webp" alt="Decentralized Crypto wallet"
+                            style="width: 100%; border-bottom: 1px solid var(--card-border);" loading="lazy">
+                        <div style="padding: 40px;">
+                            <span
+                                style="font-size: 0.8rem; color: var(--primary-color); text-transform: uppercase; letter-spacing: 2px;">Fintech
+                                / Web3</span>
+                            <h3 style="font-size: 1.6rem; margin: 15px 0 10px 0;">Novus Wallet</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">Developing
+                                a
+                                secure mobile hardware-integrated interface for blockchain operations.</p>
+                            <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.85rem;">Read
+                                Case Study</a>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="portfolio-item card hover-glow reveal reveal-up" data-category="dev"
+                        style="padding: 0; overflow: hidden;">
+                        <img src="assets/images/p3.webp" alt="AI Predictive analytics engine"
+                            style="width: 100%; border-bottom: 1px solid var(--card-border);" loading="lazy">
+                        <div style="padding: 40px;">
+                            <span
+                                style="font-size: 0.8rem; color: var(--accent-color); text-transform: uppercase; letter-spacing: 2px;">Development
+                                / AI</span>
+                            <h3 style="font-size: 1.6rem; margin: 15px 0 10px 0;">Vespera Analytics</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">
+                                Structuring
+                                server clusters and real-time regression hooks for commercial analytics.</p>
+                            <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.85rem;">Read
+                                Case Study</a>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="portfolio-item card hover-glow reveal reveal-up" data-category="brand"
+                        style="padding: 0; overflow: hidden; animation-delay: 0.15s;">
+                        <img src="assets/images/p4.webp" alt="Hotel luxury brandbook"
+                            style="width: 100%; border-bottom: 1px solid var(--card-border);" loading="lazy">
+                        <div style="padding: 40px;">
+                            <span
+                                style="font-size: 0.8rem; color: var(--secondary-color); text-transform: uppercase; letter-spacing: 2px;">Branding
+                                / Luxury</span>
+                            <h3 style="font-size: 1.6rem; margin: 15px 0 10px 0;">Hesperia Resorts</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">Building
+                                custom typography guidelines, print cards, and vector logos for Mediterranean
+                                suites.
+                            </p>
+                            <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.85rem;">Read
+                                Case Study</a>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 (Reuses about-1 image to guarantee 5+ files) -->
+                    <div class="portfolio-item card hover-glow reveal reveal-up" data-category="dev"
+                        style="padding: 0; overflow: hidden;">
+                        <img src="assets/images/p5.webp" alt="SaaS Dashboard portal"
+                            style="width: 100%; border-bottom: 1px solid var(--card-border); height: 400px; object-fit: cover;"
+                            loading="lazy">
+                        <div style="padding: 40px;">
+                            <span
+                                style="font-size: 0.8rem; color: var(--primary-color); text-transform: uppercase; letter-spacing: 2px;">Development
+                                / SaaS</span>
+                            <h3 style="font-size: 1.6rem; margin: 15px 0 10px 0;">Apex CRM Portal</h3>
+                            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">Coding a
+                                lightning-fast data portal for corporate CRM operations using vanilla JS and
+                                sockets.
+                            </p>
+                            <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.85rem;">Read
+                                Case Study</a>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item card hover-glow reveal reveal-up" data-category="design"
+                        style="padding: 0; overflow: hidden;">
+                        <img src="assets/images/p6.webp" alt="AI Analytics Dashboard"
+                            style="width: 100%; border-bottom: 1px solid var(--card-border); height: 400px; object-fit: cover;"
+                            loading="lazy">
+
+                        <div style="padding: 40px;">
+                            <span
+                                style="font-size: 0.8rem; color: var(--primary-color); text-transform: uppercase; letter-spacing: 2px;">
+                                AI / Analytics
+                            </span>
+
+                            <h3 style="font-size: 1.6rem; margin: 15px 0 10px 0;">
+                                Nova Analytics Platform
+                            </h3>
+
+                            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">
+                                Developing an AI-powered analytics platform with interactive dashboards, real-time
+                                insights,
+                                predictive reporting, and secure cloud-based data visualization.
+                            </p>
+
+                            <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.85rem;">
+                                Read Case Study
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Booking section -->
+        <section id="cta" style="padding: 100px 0; overflow: hidden; position: relative;">
+            <div class="container reveal reveal-zoom card text-center"
+                style="padding: 80px 40px; background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, rgba(5,8,22,0.85) 100%); border-color: var(--primary-color); text-align: center;">
+                <span class="section-tag" style="margin-bottom: 20px;">Co-Create</span>
+                <h2 style="font-size: 3rem; line-height: 1.2; margin-bottom: 25px; font-family: var(--font-heading);">
+                    Want to see your product <br>
+                    <span>featured here?</span>
+                </h2>
+                <p
+                    style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    We are ready to translate your strategic vision into digital performance. Get in touch with our
+                    engineering estimators.
+                </p>
+                <a href="contact.html" class="btn btn-primary">Start Project Discovery</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- --- FOOTER --- -->
+    <footer class="footer">
+        <div class="container footer-top grid grid-4">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <a href="index.html" class="logo-text">
+                        <img src="assets/logo/logo.webp" alt="Aether Logo">
+
+                    </a>
+                </div>
+                <p class="footer-desc">Sculpting luxury digital architectures, brand interfaces, and
+                    high-performance
+                    software systems.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html" class="footer-link"><i class="fas fa-chevron-right"></i> About Us</a>
+                    </li>
+                    <li><a href="portfolio.html" class="footer-link"><i class="fas fa-chevron-right"></i> Our
+                            Portfolio</a></li>
+                    <li><a href="pricing.html" class="footer-link"><i class="fas fa-chevron-right"></i> Pricing
+                            Plans</a></li>
+                    <li><a href="team.html" class="footer-link"><i class="fas fa-chevron-right"></i> Elite Team</a>
+                    </li>
+                    <li><a href="careers.html" class="footer-link"><i class="fas fa-chevron-right"></i> Careers</a>
+                    </li>
+                    <li><a href="blog.html" class="footer-link"><i class="fas fa-chevron-right"></i> Tech Blog</a>
+                    </li>
+                </ul>
+            </div>
+            <!-- COLUMN 3: CONTACT INFORMATION -->
+            <div>
+                <h3 class="footer-title">Contact Us</h3>
+                <ul class="footer-links contact-info-list" style="display: flex; flex-direction: column; gap: 15px;">
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-envelope" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Email</span>
+                            <a href="mailto:stackly@digitalagency.com"
+                                class="hover-underline">stackly@digitalagency.com</a>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-phone" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Phone</span>
+                            <a href="tel:+919678208270" class="hover-underline">+91 96782 08270</a>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-map-marker-alt" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Address</span>
+                            <span>3rd Street, Chennai, 600048</span>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-clock" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Working
+                                Hours</span>
+                            <span>Monday - Saturday<br>9 AM - 6 PM</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h3 class="footer-title">Newsletter</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Join our elite circle of executives
+                    receiving
+                    design trends and web strategies.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your Email Address" required>
+                    <button class="newsletter-btn" type="submit" aria-label="Subscribe"><i
+                            class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <div class="container footer-bottom flex-center">
+            <p class="copyright">&copy; 2026 Stackly Digital Agency. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- --- JAVASCRIPT --- -->
+    <script src="js/script.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/validation.js"></script>
+</body>
+
+</html>

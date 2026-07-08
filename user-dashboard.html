@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STACKLY — Client Dashboard</title>
+    <meta name="description" content="Manage your digital projects, agency contracts, and client communications.">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/preloader.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- Global Preloader Script -->
+    <script src="js/preloader.js" defer></script>
+</head>
+
+<body class="dash-body">
+
+    <!-- Background Glow -->
+    <div class="dash-bg-glow">
+        <div class="dash-orb dash-orb-1"></div>
+        <div class="dash-orb dash-orb-2"></div>
+    </div>
+
+    <!-- Mobile Navigation Sidebar Overlay -->
+    <div class="dash-overlay" id="dash-overlay"></div>
+
+    <div class="dash-wrapper">
+        
+        <!-- SIDEBAR -->
+        <aside class="dash-sidebar" id="dash-sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="sidebar-logo">
+                    <img src="assets/logo/logo.png" alt="Stackly Logo" class="sidebar-logo-img">
+                    <span class="sidebar-logo-text">STACKLY</span>
+                </a>
+                <button class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close Sidebar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active">
+                    <a href="javascript:void(0)"><i class="fa-solid fa-chart-pie"></i>Dashboard</a>
+                </li>
+                <li class="menu-item">
+                    <a href="javascript:void(0)"><i class="fa-solid fa-folder-open"></i>Projects</a>
+                </li>
+                <li class="menu-item">
+                    <a href="javascript:void(0)"><i class="fa-solid fa-cubes"></i>Services</a>
+                </li>
+                <li class="menu-item">
+                    <a href="javascript:void(0)"><i class="fa-solid fa-envelope"></i>Messages</a>
+                </li>
+                <li class="menu-item">
+                    <a href="javascript:void(0)"><i class="fa-solid fa-user"></i>Profile</a>
+                </li>
+                <li class="menu-item">
+                    <a href="javascript:void(0)"><i class="fa-solid fa-gear"></i>Settings</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <li class="menu-item menu-item-logout" style="list-style: none;">
+                    <a href="javascript:void(0)" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+                </li>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTAINER -->
+        <main class="dash-main">
+            
+            <!-- TOP BAR -->
+            <header class="dash-topbar">
+                <div class="topbar-left">
+                    <button class="hamburger-btn" id="hamburger-btn" aria-label="Open Navigation">
+                        <i class="fa-solid fa-bars-staggered"></i>
+                    </button>
+                    <!-- Search widget -->
+                    <div class="topbar-search">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search projects, documents, messages...">
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <!-- Notifications -->
+                    <div class="notifications-widget">
+                        <button class="noti-btn" aria-label="View Notifications">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="noti-badge"></span>
+                        </button>
+                    </div>
+
+                    <!-- Profile dropdown widget -->
+                    <div class="profile-widget">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100" alt="Client Avatar" class="profile-avatar">
+                        <div class="profile-info">
+                            <span class="profile-name">Christina Mercer</span>
+                            <span class="profile-role">Product Lead</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CONTENT AREA -->
+            <div class="dash-content">
+                
+                <!-- Page Header -->
+                <div class="dash-page-header">
+                    <h2 class="dash-page-title">Client Workspace</h2>
+                    <p class="dash-page-subtitle">Track project progress, deliverables, and agency resources.</p>
+                </div>
+
+                <!-- CARDS GRID -->
+                <div class="dash-grid">
+                    
+                    <!-- CARD 1: WELCOME CARD -->
+                    <div class="dash-card card-welcome grid-span-2">
+                        <h3 class="welcome-title">Welcome back, Christina!</h3>
+                        <p class="welcome-text">Your digital transformation projects are tracking on schedule. We have updated your high-fidelity UI prototypes for the e-Commerce overhaul. Review the design system changes or coordinate with your Account Manager.</p>
+                        <a href="javascript:void(0)" class="btn-dash">Review Prototypes</a>
+                    </div>
+
+                    <!-- CARD 2: STATISTICS CARD -->
+                    <div class="dash-card">
+                        <h4 class="card-title">Project Statistics<i class="fa-solid fa-chart-simple"></i></h4>
+                        <div class="stat-wrapper">
+                            <span class="stat-value">94.8%</span>
+                            <span class="stat-change change-up"><i class="fa-solid fa-arrow-trend-up"></i>+2.4%</span>
+                        </div>
+                        <p class="stat-description" style="margin-bottom: 20px;">Average task completion efficiency this sprint.</p>
+                        
+                        <div class="stat-wrapper">
+                            <span class="stat-value">12 / 14</span>
+                        </div>
+                        <p class="stat-description">Deliverables completed in Phase 2 milestone.</p>
+                    </div>
+
+                    <!-- CARD 3: PROJECTS CARD -->
+                    <div class="dash-card grid-span-2">
+                        <h4 class="card-title">Active Projects <i class="fa-solid fa-briefcase"></i></h4>
+                        <ul class="dash-list">
+                            <li class="list-item">
+                                <div class="item-left">
+                                    <div class="item-avatar"><i class="fa-solid fa-cart-shopping"></i></div>
+                                    <div class="item-details">
+                                        <h5 class="item-title">e-Commerce Platform Overhaul</h5>
+                                        <p class="item-subtitle">Phase 2: UI Design & Prototype review</p>
+                                    </div>
+                                </div>
+                                <span class="item-badge badge-pending">Review Pending</span>
+                            </li>
+                            <li class="list-item">
+                                <div class="item-left">
+                                    <div class="item-avatar"><i class="fa-solid fa-palette"></i></div>
+                                    <div class="item-details">
+                                        <h5 class="item-title">Brand Identity Package</h5>
+                                        <p class="item-subtitle">Phase 3: Asset Delivery and guidelines</p>
+                                    </div>
+                                </div>
+                                <span class="item-badge badge-success">Completed</span>
+                            </li>
+                            <li class="list-item">
+                                <div class="item-left">
+                                    <div class="item-avatar"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                                    <div class="item-details">
+                                        <h5 class="item-title">SEO & Growth Strategy</h5>
+                                        <p class="item-subtitle">Phase 1: Keyword Research & Competitor Audit</p>
+                                    </div>
+                                </div>
+                                <span class="item-badge badge-success">In Progress</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- CARD 4: PROGRESS CARD -->
+                    <div class="dash-card">
+                        <h4 class="card-title">Sprint Progress <i class="fa-solid fa-spinner"></i></h4>
+                        <div class="progress-list">
+                            <div class="progress-item">
+                                <div class="progress-label-row">
+                                    <span class="progress-name">UX/UI Design prototypes</span>
+                                    <span class="progress-val">85%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-label-row">
+                                    <span class="progress-name">React Development</span>
+                                    <span class="progress-val">60%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="width: 60%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-label-row">
+                                    <span class="progress-name">API Integrations</span>
+                                    <span class="progress-val">30%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="width: 30%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD 5: MESSAGES CARD -->
+                    <div class="dash-card grid-span-2">
+                        <h4 class="card-title">Recent Communications <i class="fa-solid fa-comments"></i></h4>
+                        <ul class="dash-list">
+                            <li class="list-item">
+                                <div class="item-left">
+                                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=100&h=100" alt="Avatar" class="item-avatar-img">
+                                    <div class="item-details">
+                                        <h5 class="item-title">Elena Rostova (Account Manager)</h5>
+                                        <p class="item-subtitle">"I have scheduled our milestone review for Friday morning at 10 AM. Let me know..."</p>
+                                    </div>
+                                </div>
+                                <span class="item-badge" style="color: var(--dash-secondary); font-size: 0.75rem;">10m ago</span>
+                            </li>
+                            <li class="list-item">
+                                <div class="item-left">
+                                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=100&h=100" alt="Avatar" class="item-avatar-img">
+                                    <div class="item-details">
+                                        <h5 class="item-title">Marcus Vance (Technical Lead)</h5>
+                                        <p class="item-subtitle">"The backend endpoints are ready for staging integration. We have updated CORS policies..."</p>
+                                    </div>
+                                </div>
+                                <span class="item-badge" style="color: var(--dash-text-muted); font-size: 0.75rem;">2h ago</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- CARD 6: CALENDAR CARD -->
+                    <div class="dash-card">
+                        <h4 class="card-title">Agency Calendar <i class="fa-solid fa-calendar-days"></i></h4>
+                        <div class="calendar-widget">
+                            <div class="calendar-header">
+                                <span>July 2026</span>
+                                <div style="display:flex; gap: 8px; color: var(--dash-text-muted);">
+                                    <i class="fa-solid fa-chevron-left" style="cursor:pointer;"></i>
+                                    <i class="fa-solid fa-chevron-right" style="cursor:pointer;"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="calendar-days-grid">
+                                <span class="cal-day-label">S</span>
+                                <span class="cal-day-label">M</span>
+                                <span class="cal-day-label">T</span>
+                                <span class="cal-day-label">W</span>
+                                <span class="cal-day-label">T</span>
+                                <span class="cal-day-label">F</span>
+                                <span class="cal-day-label">S</span>
+                                
+                                <span class="cal-day">28</span>
+                                <span class="cal-day">29</span>
+                                <span class="cal-day">30</span>
+                                <span class="cal-day">1</span>
+                                <span class="cal-day">2</span>
+                                <span class="cal-day">3</span>
+                                <span class="cal-day">4</span>
+                                
+                                <span class="cal-day">5</span>
+                                <span class="cal-day">6</span>
+                                <span class="cal-day">7</span>
+                                <!-- Active loaded day -->
+                                <span class="cal-day active">8</span>
+                                <span class="cal-day">9</span>
+                                <span class="cal-day has-event">10</span>
+                                <span class="cal-day">11</span>
+                                
+                                <span class="cal-day">12</span>
+                                <span class="cal-day">13</span>
+                                <span class="cal-day">14</span>
+                                <span class="cal-day has-event">15</span>
+                                <span class="cal-day">16</span>
+                                <span class="cal-day">17</span>
+                                <span class="cal-day">18</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Dashboard Interactive Scripts -->
+    <script src="js/dashboard.js" defer></script>
+</body>
+
+</html>

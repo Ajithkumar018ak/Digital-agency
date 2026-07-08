@@ -1,0 +1,300 @@
+/*
+ * STACKLY Premium Finger-Tapping Preloader Stylesheet
+ * High-performance 60fps animations, Glassmorphism theme
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;600&display=swap');
+
+/* --- PRELOADER OVERLAY --- */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: #050816;
+    font-family: 'Inter', sans-serif;
+    will-change: opacity, transform;
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Exit state: Fade Out & Scale Down */
+.preloader.preloader-exit {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+}
+
+/* --- CENTER CONTAINER --- */
+.preloader-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    padding: 0 20px;
+}
+
+/* --- FINGER TAPPING LOADER (SVG) --- */
+.tap-loader-container {
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 120px;
+    filter: drop-shadow(0 4px 20px rgba(124, 58, 237, 0.15));
+}
+
+.tap-hand {
+    width: 120px;
+    height: 100px;
+    overflow: visible;
+}
+
+/* Glassmorphism style for SVG parts */
+.tap-hand .hand-palm {
+    fill: rgba(255, 255, 255, 0.05);
+    stroke: rgba(255, 255, 255, 0.2);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    backdrop-filter: blur(5px);
+}
+
+.tap-hand .hand-thumb {
+    fill: rgba(255, 255, 255, 0.08);
+    stroke: rgba(255, 255, 255, 0.25);
+    stroke-width: 1.5;
+    transform-origin: 30px 65px;
+    animation: thumbPulse 3s ease-in-out infinite;
+}
+
+.tap-hand .hand-finger {
+    fill: rgba(255, 255, 255, 0.06);
+    stroke: rgba(255, 255, 255, 0.2);
+    stroke-width: 1.5;
+    will-change: transform, fill, stroke, filter;
+    animation: fingerTap 1.2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+/* Set up finger-specific transforms & animation delays */
+.hand-finger.finger-1 {
+    transform-origin: 50px 60px;
+    animation-delay: 0s;
+}
+
+.hand-finger.finger-2 {
+    transform-origin: 72px 60px;
+    animation-delay: 0.15s;
+}
+
+.hand-finger.finger-3 {
+    transform-origin: 94px 60px;
+    animation-delay: 0.3s;
+}
+
+.hand-finger.finger-4 {
+    transform-origin: 116px 60px;
+    animation-delay: 0.45s;
+}
+
+/* Finger Tapping Keyframes */
+@keyframes fingerTap {
+    0%, 100% {
+        transform: translateY(0);
+        fill: rgba(255, 255, 255, 0.06);
+        stroke: rgba(255, 255, 255, 0.2);
+        filter: none;
+    }
+    15% {
+        transform: translateY(7px);
+        fill: rgba(6, 182, 212, 0.25);
+        stroke: #06B6D4;
+        filter: drop-shadow(0 0 5px rgba(6, 182, 212, 0.6));
+    }
+    30%, 90% {
+        transform: translateY(0);
+        fill: rgba(255, 255, 255, 0.06);
+        stroke: rgba(255, 255, 255, 0.2);
+        filter: none;
+    }
+}
+
+/* Subtle Thumb breathing animation */
+@keyframes thumbPulse {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(-3deg);
+    }
+}
+
+/* --- BRANDING LOGO --- */
+.preloader-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    padding: 0;
+    text-transform: uppercase;
+    filter: drop-shadow(0 2px 8px rgba(124, 58, 237, 0.3));
+    line-height: 1.2;
+}
+
+/* --- SUBTITLE --- */
+.preloader-subtitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 1.5px;
+    margin: 0;
+    padding: 0;
+    text-transform: uppercase;
+}
+
+/* --- SUBTLE BACKGROUND GLOW EFFECTS --- */
+.preloader-bg-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.glow-overlay {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: 0.08;
+    mix-blend-mode: screen;
+    will-change: transform, opacity;
+}
+
+.glow-blue {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, #06B6D4 0%, rgba(6, 182, 212, 0) 70%);
+    top: -15%;
+    left: -10%;
+    animation: glowSlowMove1 25s infinite alternate ease-in-out;
+}
+
+.glow-purple {
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, #7C3AED 0%, rgba(124, 58, 237, 0) 70%);
+    bottom: -15%;
+    right: -10%;
+    animation: glowSlowMove2 25s infinite alternate ease-in-out;
+}
+
+@keyframes glowSlowMove1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(50px, 30px) scale(1.05); }
+}
+
+@keyframes glowSlowMove2 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-40px, -40px) scale(1.05); }
+}
+
+/* --- FLOATING PARTICLES --- */
+.preloader-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.preloader-particles .particle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.5), 0 0 12px rgba(6, 182, 212, 0.3);
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: particleFloatUp infinite linear;
+}
+
+@keyframes particleFloatUp {
+    0% {
+        transform: translateY(110vh) scale(1);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.5;
+    }
+    90% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(-10vh) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+@media (max-width: 768px) {
+    .preloader-logo {
+        font-size: 32px;
+        letter-spacing: 4px;
+    }
+    .preloader-subtitle {
+        font-size: 12px;
+    }
+    .tap-loader-container {
+        height: 100px;
+    }
+    .tap-hand {
+        width: 100px;
+        height: 85px;
+    }
+}
+
+@media (max-width: 425px) {
+    .preloader-logo {
+        font-size: 28px;
+        letter-spacing: 3px;
+    }
+    .preloader-subtitle {
+        font-size: 11px;
+    }
+    .tap-loader-container {
+        height: 90px;
+    }
+    .tap-hand {
+        width: 90px;
+        height: 75px;
+    }
+}
+
+@media (max-width: 320px) {
+    .preloader-logo {
+        font-size: 24px;
+        letter-spacing: 2px;
+    }
+    .preloader-subtitle {
+        font-size: 10px;
+    }
+}

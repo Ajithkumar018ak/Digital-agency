@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STACKLY — Meet Our Elite Design & Engineering Team</title>
+    <meta name="description"
+        content="Meet STACKLY's elite team of software developers, creative directors, brand designers, and digital marketing strategists. Award-winning innovators.">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/preloader.css">
+    <link rel="stylesheet" href="css/login.css">
+    <script src="js/preloader.js" defer></script>
+    <style>
+        .team-card {
+            position: relative;
+            overflow: hidden;
+            padding: 0 !important;
+        }
+
+        .team-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 380px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .team-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .team-card:hover .team-img {
+            transform: scale(1.05);
+        }
+
+        .team-socials-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(180deg, transparent 0%, rgba(5, 8, 22, 0.95) 100%);
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            transform: translateY(100%);
+            transition: var(--transition-smooth);
+            z-index: 5;
+        }
+
+        .team-card:hover .team-socials-overlay {
+            transform: translateY(0);
+        }
+
+        .team-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .team-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-family: var(--font-heading);
+        }
+
+        .team-role {
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .team-category-title {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .team-category-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <!-- --- HEADER / NAVBAR --- -->
+    <header id="header" class="header">
+        <div class="container nav-container flex-between">
+            <a href="index.html" class="logo-text">
+                <img src="assets/logo/logo.webp" alt="Stackly Logo" loading="lazy">
+
+            </a>
+
+            <nav class="nav-menu">
+                <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+                <div class="nav-item"><a href="about.html" class="nav-link">About</a></div>
+                <div class="nav-item"><a href="services.html" class="nav-link">Services</a></div>
+                <div class="nav-item"><a href="portfolio.html" class="nav-link">Portfolio</a></div>
+                <div class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></div>
+                <div class="nav-item"><a href="team.html" class="nav-link">Team</a></div>
+                <div class="nav-item"><a href="careers.html" class="nav-link">Careers</a></div>
+                <div class="nav-item"><a href="blog.html" class="nav-link">Blog</a></div>
+                <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
+                <div class="nav-item"><a href="index.html#faq" class="nav-link">FAQ</a></div>
+            </nav>
+
+            <div class="nav-btn" style="display: flex; gap: 15px; align-items: center;">
+                <a href="login.html" class="btn-login">Login</a>
+                <a href="contact.html" class="btn btn-primary" style="padding: 10px 22px; font-size: 0.85rem;">Let's
+                    Talk</a>
+            </div>
+
+            <button id="hamburger" class="hamburger" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- --- MOBILE NAV FULLSCREEN --- -->
+    <div id="mobile-nav" class="mobile-nav">
+        <div class="mobile-menu">
+            <div class="mobile-item"><a href="index.html" class="mobile-link">Home</a></div>
+            <div class="mobile-item"><a href="about.html" class="mobile-link">About</a></div>
+            <div class="mobile-item"><a href="services.html" class="mobile-link">Services</a></div>
+            <div class="mobile-item"><a href="portfolio.html" class="mobile-link">Portfolio</a></div>
+            <div class="mobile-item"><a href="pricing.html" class="mobile-link">Pricing</a></div>
+            <div class="mobile-item"><a href="team.html" class="mobile-link">Team</a></div>
+            <div class="mobile-item"><a href="careers.html" class="mobile-link">Careers</a></div>
+            <div class="mobile-item"><a href="blog.html" class="mobile-link">Blog</a></div>
+            <div class="mobile-item"><a href="contact.html" class="mobile-link">Contact</a></div>
+            <div class="mobile-item"><a href="index.html#faq" class="mobile-link">FAQ</a></div>
+            <div class="mobile-item"><a href="login.html" class="mobile-link">Login</a></div>
+
+        </div>
+
+    </div>
+
+    <!-- --- MAIN CONTENT --- -->
+    <main>
+
+        <!-- Subpage Hero Banner -->
+        <section class="subpage-hero">
+            <img src="assets/images/Team.webp" alt="Aether Staff Meet" class="subpage-hero-img" loading="lazy">
+            <div class="container subpage-hero-content">
+                <div class="section-tag">Elite Creators</div>
+                <h1 class="subpage-hero-title">Meet the <span>Visionaries</span></h1>
+                <div class="breadcrumbs">
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right" style="font-size: 0.7rem; align-self: center;"></i>
+                    <span>Team</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leadership Section -->
+        <section id="leadership">
+            <div class="container">
+                <h2 class="team-category-title reveal reveal-left">Leadership</h2>
+
+                <div class="grid grid-4" style="margin-bottom: 80px;">
+                    <!-- Leader 1 -->
+                    <div class="card team-card reveal reveal-up hover-glow">
+                        <div class="team-img-wrapper">
+                            <img src="assets/images/t1.webp" alt="Lars Sterling" class="team-img" loading="lazy">
+                            <div class="team-socials-overlay">
+                                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-x-twitter"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Lars Sterling</h3>
+                            <span class="team-role">Founder & CEO</span>
+                        </div>
+                    </div>
+
+                    <!-- Leader 2 -->
+                    <div class="card team-card reveal reveal-up hover-glow" style="animation-delay: 0.15s;">
+                        <div class="team-img-wrapper">
+                            <img src="assets/images/t2.webp" alt="Sophia Valentine" class="team-img" loading="lazy">
+                            <div class="team-socials-overlay">
+                                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-behance"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-dribbble"></i></a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Sophia Valentine</h3>
+                            <span class="team-role">Partner & Creative Director</span>
+                        </div>
+                    </div>
+
+                    <!-- Leader 3 -->
+                    <div class="card team-card reveal reveal-up hover-glow" style="animation-delay: 0.3s;">
+                        <div class="team-img-wrapper">
+                            <img src="assets/images/t3.webp" alt="Markus Novak" class="team-img" loading="lazy">
+                            <div class="team-socials-overlay">
+                                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-x-twitter"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Markus Novak</h3>
+                            <span class="team-role">Head of Mobile Engineering</span>
+                        </div>
+                    </div>
+
+                    <!-- Leader 4 -->
+                    <div class="card team-card reveal reveal-up hover-glow" style="animation-delay: 0.45s;">
+                        <div class="team-img-wrapper">
+                            <img src="assets/images/t4.webp" alt="Elena Rostova" class="team-img" loading="lazy">
+                            <div class="team-socials-overlay">
+                                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-x-twitter"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-discord"></i></a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Elena Rostova</h3>
+                            <span class="team-role">Lead UI UX Researcher</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Engineering Division -->
+        <section id="engineering"
+            style="background: rgba(255,255,255,0.01); border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border);">
+            <div class="container">
+                <h2 class="team-category-title reveal reveal-left">Designers & Developers</h2>
+
+                <div class="grid grid-3" style="margin-bottom: 50px;">
+                    <!-- Team 1 -->
+                    <div class="card team-card reveal reveal-up hover-glow">
+                        <div class="team-img-wrapper">
+                            <img src="assets/images/t5.webp" alt="Dev and Design team" class="team-img" loading="lazy">
+                            <div class="team-socials-overlay">
+                                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Alexei Ivanov</h3>
+                            <span class="team-role">Cloud Architect & Devops</span>
+                        </div>
+                    </div>
+
+                    <!-- Team 2 -->
+                    <div class="card team-card reveal reveal-up hover-glow" style="animation-delay: 0.15s;">
+                        <div class="team-img-wrapper">
+                            <img src="assets/images/t6.webp" alt="Creative Lab Desk" class="team-img" loading="lazy">
+                            <div class="team-socials-overlay">
+                                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-behance"></i></a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Amara Okeke</h3>
+                            <span class="team-role">Lead Brand Illustrator</span>
+                        </div>
+                    </div>
+
+                    <!-- Team 3 -->
+                    <div class="card team-card reveal reveal-up hover-glow" style="animation-delay: 0.3s;">
+                        <div class="team-img-wrapper">
+                            <img src="assets/images/t7.webp" alt="Desk support" class="team-img" loading="lazy">
+                            <div class="team-socials-overlay">
+                                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" class="social-icon"><i class="fab fa-x-twitter"></i></a>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h3 class="team-name">Tyler Harrison</h3>
+                            <span class="team-role">Senior Estimator & Lead PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA: Careers -->
+        <section id="cta" style="padding: 100px 0; overflow: hidden; position: relative;">
+            <div class="container reveal reveal-zoom card text-center"
+                style="padding: 80px 40px; background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, rgba(5,8,22,0.85) 100%); border-color: var(--primary-color); text-align: center;">
+                <span class="section-tag" style="margin-bottom: 20px;">Join Us</span>
+                <h2 style="font-size: 3rem; line-height: 1.2; margin-bottom: 25px; font-family: var(--font-heading);">
+                    Want to collaborate with our <br>
+                    <span>elite creators?</span>
+                </h2>
+                <p
+                    style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    We are always looking for exceptional software engineers, visual designers, and product leaders
+                    globally. Check our vacancies.
+                </p>
+                <a href="careers.html" class="btn btn-primary">Explore Vacancies</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- --- FOOTER --- -->
+    <footer class="footer">
+        <div class="container footer-top grid grid-4">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <a href="index.html" class="logo-text">
+                        <img src="assets/logo/logo.webp" alt="Aether Logo">
+
+                    </a>
+                </div>
+                <p class="footer-desc">Sculpting luxury digital architectures, brand interfaces, and high-performance
+                    software systems.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html" class="footer-link"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="portfolio.html" class="footer-link"><i class="fas fa-chevron-right"></i> Our
+                            Portfolio</a></li>
+                    <li><a href="pricing.html" class="footer-link"><i class="fas fa-chevron-right"></i> Pricing
+                            Plans</a></li>
+                    <li><a href="team.html" class="footer-link"><i class="fas fa-chevron-right"></i> Elite Team</a></li>
+                    <li><a href="careers.html" class="footer-link"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                    <li><a href="blog.html" class="footer-link"><i class="fas fa-chevron-right"></i> Tech Blog</a></li>
+                </ul>
+            </div>
+            <!-- COLUMN 3: CONTACT INFORMATION -->
+            <div>
+                <h3 class="footer-title">Contact Us</h3>
+                <ul class="footer-links contact-info-list" style="display: flex; flex-direction: column; gap: 15px;">
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-envelope" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Email</span>
+                            <a href="mailto:stackly@digitalagency.com"
+                                class="hover-underline">stackly@digitalagency.com</a>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-phone" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Phone</span>
+                            <a href="tel:+919678208270" class="hover-underline">+91 96782 08270</a>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-map-marker-alt" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Address</span>
+                            <span>3rd Street, Chennai, 600048</span>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-clock" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Working
+                                Hours</span>
+                            <span>Monday - Saturday<br>9 AM - 6 PM</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h3 class="footer-title">Newsletter</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Join our elite circle of executives receiving
+                    design trends and web strategies.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your Email Address" required>
+                    <button class="newsletter-btn" type="submit" aria-label="Subscribe"><i
+                            class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <div class="container footer-bottom flex-center">
+            <p class="copyright">&copy; 2026 Stackly Digital Agency. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+    <!-- --- JAVASCRIPT --- -->
+    <script src="js/script.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/validation.js"></script>
+</body>
+
+</html>

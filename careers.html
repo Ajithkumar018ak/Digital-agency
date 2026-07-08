@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Careers </title>
+    <meta name="description"
+        content="Join STACKLY's elite design and engineering team. Browse open vacancies for senior developers, designers, and project managers. Apply online.">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/preloader.css">
+    <link rel="stylesheet" href="css/login.css">
+    <script src="js/preloader.js" defer></script>
+    <style>
+        .benefit-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .vacancy-item {
+            cursor: pointer;
+        }
+
+        .vacancy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .vacancy-tags {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .vacancy-tag {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            border: 1px solid var(--card-border);
+        }
+
+        .process-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.05);
+            font-family: var(--font-heading);
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <!-- --- HEADER / NAVBAR --- -->
+    <header id="header" class="header">
+        <div class="container nav-container flex-between">
+            <a href="index.html" class="logo-text">
+                <img src="assets/logo/logo.webp" alt="Stackly Logo" loading="lazy">
+            </a>
+
+            <nav class="nav-menu">
+                <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+                <div class="nav-item"><a href="about.html" class="nav-link">About</a></div>
+                <div class="nav-item"><a href="services.html" class="nav-link">Services</a></div>
+                <div class="nav-item"><a href="portfolio.html" class="nav-link">Portfolio</a></div>
+                <div class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></div>
+                <div class="nav-item"><a href="team.html" class="nav-link">Team</a></div>
+                <div class="nav-item"><a href="careers.html" class="nav-link">Careers</a></div>
+                <div class="nav-item"><a href="blog.html" class="nav-link">Blog</a></div>
+                <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
+                <div class="nav-item"><a href="index.html#faq" class="nav-link">FAQ</a></div>
+            </nav>
+
+            <div class="nav-btn" style="display: flex; gap: 15px; align-items: center;">
+                <a href="login.html" class="btn-login">Login</a>
+                <a href="contact.html" class="btn btn-primary" style="padding: 10px 22px; font-size: 0.85rem;">Let's
+                    Talk</a>
+            </div>
+
+            <button id="hamburger" class="hamburger" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- --- MOBILE NAV FULLSCREEN --- -->
+    <div id="mobile-nav" class="mobile-nav">
+        <div class="mobile-menu">
+            <div class="mobile-item"><a href="index.html" class="mobile-link">Home</a></div>
+            <div class="mobile-item"><a href="about.html" class="mobile-link">About</a></div>
+            <div class="mobile-item"><a href="services.html" class="mobile-link">Services</a></div>
+            <div class="mobile-item"><a href="portfolio.html" class="mobile-link">Portfolio</a></div>
+            <div class="mobile-item"><a href="pricing.html" class="mobile-link">Pricing</a></div>
+            <div class="mobile-item"><a href="team.html" class="mobile-link">Team</a></div>
+            <div class="mobile-item"><a href="careers.html" class="mobile-link">Careers</a></div>
+            <div class="mobile-item"><a href="blog.html" class="mobile-link">Blog</a></div>
+            <div class="mobile-item"><a href="contact.html" class="mobile-link">Contact</a></div>
+            <div class="mobile-item"><a href="index.html#faq" class="mobile-link">FAQ</a></div>
+            <div class="mobile-item"><a href="login.html" class="mobile-link">Login</a></div>
+
+
+        </div>
+
+    </div>
+
+    <!-- --- MAIN CONTENT --- -->
+    <main>
+
+        <!-- Subpage Hero Banner -->
+        <section class="subpage-hero">
+            <img src="assets/images/c1 (1).webp" alt="Aether Careers" class="subpage-hero-img" loading="lazy">
+            <div class="container subpage-hero-content">
+                <div class="section-tag">Grow With Us</div>
+                <h1 class="subpage-hero-title">Build the <span>Future Tech</span></h1>
+                <div class="breadcrumbs">
+                    <a href="index.html">Home</a>
+                    <i class="fas fa-chevron-right" style="font-size: 0.7rem; align-self: center;"></i>
+                    <span>Careers</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section id="benefits">
+            <div class="container">
+                <div class="section-header reveal reveal-up">
+                    <span class="section-tag">Perks & Benefits</span>
+                    <h2 class="section-title">Why you'll love <span>Aether life</span>.</h2>
+                    <p class="section-desc">We invest heavily in our members' physical comfort, engineering tooling, and
+                        long-term financial security.</p>
+                </div>
+
+                <div class="grid grid-3" style="margin-bottom: 50px;">
+                    <div class="card reveal reveal-up">
+                        <i class="fas fa-home benefit-icon"></i>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 12px;">100% Remote / Hybrid</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">Work from any of our 6 global hubs
+                            (Copenhagen, London, Berlin, etc.) or from your own home office.</p>
+                    </div>
+
+                    <div class="card reveal reveal-up" style="animation-delay: 0.15s;">
+                        <i class="fas fa-heartbeat benefit-icon"></i>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 12px;">Premium Healthcare</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">Comprehensive health, dental, and
+                            vision insurance packages with mental wellness allowances.</p>
+                    </div>
+
+                    <div class="card reveal reveal-up" style="animation-delay: 0.3s;">
+                        <i class="fas fa-desktop benefit-icon"></i>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 12px;">Elite Hardware Budget</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">Receive a generous workspace setup
+                            stipend to purchase high-end laptops, screens, and orthopedics.</p>
+                    </div>
+
+
+                    <div class="card reveal reveal-up" style="animation-delay: 0.4s;">
+                        <i class="fas fa-graduation-cap benefit-icon"></i>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 12px;">Continuous Learning</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">
+                            Access premium courses, certifications, workshops, and mentorship programs to continuously
+                            expand your technical and professional skills.
+                        </p>
+                    </div>
+
+                    <div class="card reveal reveal-up" style="animation-delay: 0.5s;">
+                        <i class="fas fa-heart benefit-icon"></i>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 12px;">Health & Wellness</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">
+                            Enjoy comprehensive health benefits, wellness initiatives, mental health support, and
+                            fitness programs for a balanced lifestyle.
+                        </p>
+                    </div>
+
+                    <div class="card reveal reveal-up" style="animation-delay: 0.6s;">
+                        <i class="fas fa-globe benefit-icon"></i>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 12px;">Global Career Growth</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">
+                            Collaborate with international teams, contribute to impactful projects, and unlock exciting
+                            opportunities for long-term career advancement.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vacancies Section -->
+        <section id="vacancies"
+            style="background: rgba(255,255,255,0.01); border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border);">
+            <div class="container">
+                <div class="section-header reveal reveal-up">
+                    <span class="section-tag">Open Positions</span>
+                    <h2 class="section-title">Current <span>opportunities</span>.</h2>
+                    <p class="section-desc">Join our team of international creators. We review applications weekly.</p>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 20px; max-width: 900px; margin: 0 auto;">
+
+                    <!-- Vacancy 1 -->
+                    <details class="card vacancy-item reveal reveal-up" style="padding: 30px; cursor: pointer;">
+                        <summary class="vacancy-header">
+                            <div>
+                                <h4 style="font-size: 1.25rem;">Senior Front-End Engineer (Vanilla JS/React)</h4>
+                                <div class="vacancy-tags">
+                                    <span class="vacancy-tag">Engineering</span>
+                                    <span class="vacancy-tag">Remote / Europe</span>
+                                    <span class="vacancy-tag">Full-Time</span>
+                                </div>
+                            </div>
+                            <i class="fas fa-plus" style="font-size: 1rem; color: var(--secondary-color);"></i>
+                        </summary>
+                        <div style="color: var(--text-muted); margin-top: 20px; font-size: 0.95rem; line-height: 1.7;">
+                            <p style="margin-bottom: 15px;">We are seeking a senior browser systems engineer who loves
+                                semantic HTML5, clean CSS custom structures, and high-performance vanilla JS. You will
+                                write animation modules, optimize assets, and build custom web dashboards.</p>
+                            <h5 style="color: var(--text-white); margin-bottom: 8px;">Key Requirements:</h5>
+                            <ul style="list-style: disc; padding-left: 20px; margin-bottom: 20px;">
+                                <li>5+ years browser application development</li>
+                                <li>Deep knowledge of CSS variables, media queries, and paint layouts</li>
+                                <li>Strong proficiency in vanilla ES6+ JS and REST/GraphQL APIs</li>
+                            </ul>
+                            <a href="#apply-form-section" class="btn btn-primary"
+                                style="padding: 10px 20px; font-size: 0.85rem;">Apply For This Role</a>
+                        </div>
+                    </details>
+
+                    <!-- Vacancy 2 -->
+                    <details class="card vacancy-item reveal reveal-up" style="padding: 30px; cursor: pointer;">
+                        <summary class="vacancy-header">
+                            <div>
+                                <h4 style="font-size: 1.25rem;">Lead Interactive UI/UX Designer</h4>
+                                <div class="vacancy-tags">
+                                    <span class="vacancy-tag">Design</span>
+                                    <span class="vacancy-tag">London Hub / Hybrid</span>
+                                    <span class="vacancy-tag">Full-Time</span>
+                                </div>
+                            </div>
+                            <i class="fas fa-plus" style="font-size: 1rem; color: var(--secondary-color);"></i>
+                        </summary>
+                        <div style="color: var(--text-muted); margin-top: 20px; font-size: 0.95rem; line-height: 1.7;">
+                            <p style="margin-bottom: 15px;">Seeking a visual designer who understands balance,
+                                typography, and motion prototype creation. You will construct wireframes and
+                                high-fidelity mockups for luxury luxury clients.</p>
+                            <h5 style="color: var(--text-white); margin-bottom: 8px;">Key Requirements:</h5>
+                            <ul style="list-style: disc; padding-left: 20px; margin-bottom: 20px;">
+                                <li>Stunning design portfolio showcasing clean layouts and premium aesthetics</li>
+                                <li>Mastery of Figma, vector illustrations, and micro-interactions</li>
+                                <li>Basic knowledge of CSS/HTML layouts is a huge plus</li>
+                            </ul>
+                            <a href="#apply-form-section" class="btn btn-primary"
+                                style="padding: 10px 20px; font-size: 0.85rem;">Apply For This Role</a>
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Hiring Process Section -->
+        <section id="hiring-process">
+            <div class="container">
+                <div class="section-header reveal reveal-up">
+                    <span class="section-tag">Hiring Steps</span>
+                    <h2 class="section-title">Our interview <span>pathway</span>.</h2>
+                    <p class="section-desc">A structured review process designed to respect your time and validate core
+                        expertise.</p>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card reveal reveal-up">
+                        <div class="process-number">01</div>
+                        <h4 style="font-size: 1.2rem; margin-bottom: 10px;">CV & Portfolio Review</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">We inspect your visual portfolio and
+                            code repositories. We check for clean code comments and aesthetic style.</p>
+                    </div>
+                    <div class="card reveal reveal-up" style="animation-delay: 0.15s;">
+                        <div class="process-number">02</div>
+                        <h4 style="font-size: 1.2rem; margin-bottom: 10px;">Technical Challenge</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">A short, take-home engineering or design
+                            task built around a real agency client brief. Time-boxed to 4 hours.</p>
+                    </div>
+                    <div class="card reveal reveal-up" style="animation-delay: 0.3s;">
+                        <div class="process-number">03</div>
+                        <h4 style="font-size: 1.2rem; margin-bottom: 10px;">Executive Interview</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">A chat with our CEO and design partners
+                            to review compensation, share pools, and projects alignment.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apply CTA Section (Form Validation) -->
+        <section id="apply-form-section"
+            style="background: rgba(255,255,255,0.01); border-top: 1px solid var(--card-border); padding-bottom: 100px;">
+            <div class="container grid grid-2" style="align-items: center;">
+                <div class="reveal reveal-left">
+                    <span class="section-tag">Application Desk</span>
+                    <h2 class="section-title">Submit your <span>application</span>.</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 30px;">
+                        Are you ready to join STACKLY? Submit your details here. Our HR concierge will get back to you
+                        within 5 working days.
+                    </p>
+                    <img src="assets/images/c1 (2).webp" alt="HR Representative"
+                        style="border-radius: 20px; border: 1px solid var(--card-border); width: 90%;" loading="lazy">
+                </div>
+
+                <div class="reveal reveal-right">
+                    <form id="apply-form" class="card" style="padding: 40px;">
+                        <div class="form-group">
+                            <label class="form-label" for="apply-name">Full Name</label>
+                            <input type="text" id="apply-name" name="name" class="form-control"
+                                placeholder="E.g. Lars Novak" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="apply-email">Email Address</label>
+                            <input type="email" id="apply-email" name="email" class="form-control"
+                                placeholder="E.g. lars@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="apply-role">Position of Interest</label>
+                            <select id="apply-role" name="role" class="form-control" required
+                                style="background: var(--bg-color);">
+                                <option value="front-end">Senior Front-End Engineer</option>
+                                <option value="uiux">Lead UI/UX Designer</option>
+                                <option value="marketing">SEO & Growth Specialist</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="apply-portfolio">Portfolio / Github Link</label>
+                            <input type="url" id="apply-portfolio" name="portfolio" class="form-control"
+                                placeholder="E.g. github.com/username" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="apply-message">Why Aether? (Short Pitch)</label>
+                            <textarea id="apply-message" name="message" class="form-control"
+                                placeholder="Tell us what you bring to the team..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- --- FOOTER --- -->
+    <footer class="footer">
+        <div class="container footer-top grid grid-4">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <a href="index.html" class="logo-text">
+                        <img src="assets/logo/logo.webp" alt="Aether Logo">
+
+                    </a>
+                </div>
+                <p class="footer-desc">Sculpting luxury digital architectures, brand interfaces, and high-performance
+                    software systems.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="about.html" class="footer-link"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="portfolio.html" class="footer-link"><i class="fas fa-chevron-right"></i> Our
+                            Portfolio</a></li>
+                    <li><a href="pricing.html" class="footer-link"><i class="fas fa-chevron-right"></i> Pricing
+                            Plans</a></li>
+                    <li><a href="team.html" class="footer-link"><i class="fas fa-chevron-right"></i> Elite Team</a></li>
+                    <li><a href="careers.html" class="footer-link"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                    <li><a href="blog.html" class="footer-link"><i class="fas fa-chevron-right"></i> Tech Blog</a></li>
+                </ul>
+            </div>
+            <!-- COLUMN 3: CONTACT INFORMATION -->
+            <div>
+                <h3 class="footer-title">Contact Us</h3>
+                <ul class="footer-links contact-info-list" style="display: flex; flex-direction: column; gap: 15px;">
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-envelope" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Email</span>
+                            <a href="mailto:stackly@digitalagency.com"
+                                class="hover-underline">stackly@digitalagency.com</a>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-phone" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Phone</span>
+                            <a href="tel:+919678208270" class="hover-underline">+91 96782 08270</a>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-map-marker-alt" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Address</span>
+                            <span>3rd Street, Chennai, 600048</span>
+                        </div>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted);">
+                        <i class="fas fa-clock" style="color: var(--secondary-color); margin-top: 5px;"></i>
+                        <div>
+                            <span style="display: block; font-weight: 600; color: var(--text-white);">Working
+                                Hours</span>
+                            <span>Monday - Saturday<br>9 AM - 6 PM</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h3 class="footer-title">Newsletter</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Join our elite circle of executives receiving
+                    design trends and web strategies.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your Email Address" required>
+                    <button class="newsletter-btn" type="submit" aria-label="Subscribe"><i
+                            class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <div class="container footer-bottom flex-center">
+            <p class="copyright">&copy; 2026 Stackly Digital Agency. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- --- JAVASCRIPT --- -->
+    <script src="js/script.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/validation.js"></script>
+</body>
+
+</html>
