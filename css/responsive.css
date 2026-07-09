@@ -9,6 +9,7 @@
     :root {
         --container-width: 1400px;
     }
+
     .section-title {
         font-size: 3.2rem;
     }
@@ -18,9 +19,11 @@
     :root {
         --container-width: 1720px;
     }
+
     .section-title {
         font-size: 3.8rem;
     }
+
     body {
         font-size: 18px;
     }
@@ -31,15 +34,15 @@
     :root {
         --container-width: 960px;
     }
-    
+
     .nav-menu {
         gap: 25px;
     }
-    
+
     .section-title {
         font-size: 2.5rem;
     }
-    
+
     .grid-4 {
         grid-template-columns: repeat(3, 1fr);
     }
@@ -50,38 +53,52 @@
     :root {
         --container-width: 720px;
     }
-    
+
     section {
         padding: 80px 0;
     }
-    
+
     .grid-3 {
         grid-template-columns: repeat(2, 1fr);
     }
-    
+
     .grid-4 {
         grid-template-columns: repeat(2, 1fr);
     }
-    
+
     /* Responsive navbar changes */
+    /* Responsive navbar */
     .header .nav-menu,
     .header .nav-btn {
-        display: none;
+        display: none !important;
     }
-    
+
     .hamburger {
-        display: block;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
     }
-    
+
+    .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo-text img {
+        height: 42px;
+        width: auto;
+    }
+
     .footer-brand,
     .footer-newsletter {
         grid-column: span 2;
     }
-    
+
     .subpage-hero {
         height: 400px;
     }
-    
+
     .subpage-hero-title {
         font-size: 3rem;
     }
@@ -92,47 +109,49 @@
     :root {
         --container-width: 540px;
     }
-    
+
     section {
         padding: 60px 0;
     }
-    
-    .grid-2, .grid-3, .grid-4 {
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
         grid-template-columns: 1fr;
         gap: 25px;
     }
-    
+
     .section-title {
         font-size: 2.2rem;
     }
-    
+
     .section-header {
         margin-bottom: 50px;
     }
-    
+
     .footer-top {
         grid-template-columns: 1fr;
     }
-    
+
     .footer-brand,
     .footer-newsletter {
         grid-column: span 1;
     }
-    
+
     .footer-bottom {
         flex-direction: column;
         gap: 20px;
         text-align: center;
     }
-    
+
     .footer-bottom-links {
         justify-content: center;
     }
-    
+
     .subpage-hero {
         height: 350px;
     }
-    
+
     .subpage-hero-title {
         font-size: 2.5rem;
     }
@@ -143,24 +162,24 @@
     :root {
         --container-width: 100%;
     }
-    
+
     .card {
         padding: 30px 20px;
     }
-    
+
     .section-title {
         font-size: 1.8rem;
     }
-    
+
     .btn {
         padding: 12px 24px;
         width: 100%;
     }
-    
+
     .subpage-hero {
         height: 300px;
     }
-    
+
     .subpage-hero-title {
         font-size: 2rem;
     }
@@ -171,16 +190,16 @@
     .logo-text {
         font-size: 1.2rem;
     }
-    
+
     .logo img {
         height: 35px;
     }
-    
+
     .mobile-link,
     .mobile-dropdown-btn {
         font-size: 1.6rem;
     }
-    
+
     .section-title {
         font-size: 1.6rem;
     }

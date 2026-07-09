@@ -18,7 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
             sidebar.classList.add('open');
             overlay.classList.add('open');
             // Disable background scrolling when open
+            document.body.classList.add('sidebar-open');
             document.body.style.overflow = 'hidden';
+            document.body.style.touchAction = 'none';
         }
     };
 
@@ -28,7 +30,9 @@ document.addEventListener('DOMContentLoaded', () => {
             sidebar.classList.remove('open');
             overlay.classList.remove('open');
             // Re-enable background scrolling when closed
+            document.body.classList.remove('sidebar-open');
             document.body.style.overflow = '';
+            document.body.style.touchAction = '';
         }
     };
 
@@ -45,16 +49,43 @@ document.addEventListener('DOMContentLoaded', () => {
         overlay.addEventListener('click', closeSidebar);
     }
 
+    // Function to switch tabs dynamically
+    const switchTab = (tabName) => {
+        const item = document.querySelector(`.sidebar-menu .menu-item[data-tab="${tabName}"]`);
+        if (!item) return;
+
+        // Update active class on sidebar
+        document.querySelectorAll('.sidebar-menu .menu-item').forEach(mi => mi.classList.remove('active'));
+        item.classList.add('active');
+
+        // Toggle tab content visibility
+        document.querySelectorAll('.dash-tab-content').forEach(tab => {
+            tab.classList.remove('active');
+            tab.style.display = 'none';
+        });
+        const activeTab = document.getElementById(`tab-${tabName}`);
+        if (activeTab) {
+            activeTab.classList.add('active');
+            activeTab.style.display = 'block';
+        }
+    };
+
+    // Expose globally for quick transitions
+    window.switchTab = switchTab;
+
     // Close menu when clicking links in mobile menu list
     const sidebarLinks = document.querySelectorAll('.sidebar-menu .menu-item a');
     sidebarLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            // Remove active highlight from others, add to this clicked link
-            sidebarLinks.forEach(l => l.parentElement.classList.remove('active'));
-            link.parentElement.classList.add('active');
-            
-            // Close sidebar on mobile after clicking
-            closeSidebar();
+        link.addEventListener('click', (e) => {
+            const item = link.parentElement;
+            const tabName = item.getAttribute('data-tab');
+            if (tabName) {
+                e.preventDefault();
+                switchTab(tabName);
+            }
+            if (window.innerWidth <= 1024) {
+                closeSidebar();
+            }
         });
     });
 
@@ -64,12 +95,58 @@ document.addEventListener('DOMContentLoaded', () => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
             handleLogout();
+            if (window.innerWidth <= 1024) {
+                closeSidebar();
+            }
         });
     });
+
+    // Auto-close sidebar when screen width changes to desktop (> 1024px)
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 1024) {
+            closeSidebar();
+        }
+    });
+
+    // --- DYNAMIC PROFILE NAME & INITIALS AVATAR ---
+    const loggedInName = localStorage.getItem('stackly_logged_in_name');
+    if (loggedInName) {
+        // Replace name
+        const nameEl = document.querySelector('.profile-name');
+        if (nameEl) {
+            nameEl.textContent = loggedInName;
+        }
+
+        // Show initials avatar
+        const avatarImg = document.querySelector('.profile-avatar');
+        if (avatarImg) {
+            // Generate initials
+            const words = loggedInName.trim().split(/\s+/);
+            let initials = '';
+            if (words.length > 0 && words[0]) {
+                initials += words[0][0].toUpperCase();
+                if (words.length > 1 && words[words.length - 1]) {
+                    initials += words[words.length - 1][0].toUpperCase();
+                }
+            }
+            initials = initials.slice(0, 2);
+
+            // Create initials container
+            const initialsDiv = document.createElement('div');
+            initialsDiv.className = 'profile-avatar-initials';
+            initialsDiv.textContent = initials;
+            
+            // Replace img with initials div
+            avatarImg.parentNode.replaceChild(initialsDiv, avatarImg);
+        }
+    }
 });
 
 // --- GLOBAL LOGOUT HANDLER ---
 function handleLogout() {
+    // Clear stored login name
+    localStorage.removeItem('stackly_logged_in_name');
+    
     // Show a quick premium feedback delay before routing
     const logoutBtns = document.querySelectorAll('.menu-item-logout a');
     logoutBtns.forEach(btn => {

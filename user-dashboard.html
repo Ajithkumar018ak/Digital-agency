@@ -27,50 +27,50 @@
     <div class="dash-overlay" id="dash-overlay"></div>
 
     <div class="dash-wrapper">
-        
+
         <!-- SIDEBAR -->
         <aside class="dash-sidebar" id="dash-sidebar">
             <div class="sidebar-header">
                 <a href="index.html" class="sidebar-logo">
-                    <img src="assets/logo/logo.png" alt="Stackly Logo" class="sidebar-logo-img">
-                    <span class="sidebar-logo-text">STACKLY</span>
+                    <img src="assets/logo/logo.webp" alt="Stackly Logo" class="sidebar-logo-img">
                 </a>
                 <button class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close Sidebar">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            
+
             <ul class="sidebar-menu">
-                <li class="menu-item active">
+                <li class="menu-item active" data-tab="dashboard">
                     <a href="javascript:void(0)"><i class="fa-solid fa-chart-pie"></i>Dashboard</a>
                 </li>
-                <li class="menu-item">
+                <li class="menu-item" data-tab="projects">
                     <a href="javascript:void(0)"><i class="fa-solid fa-folder-open"></i>Projects</a>
                 </li>
-                <li class="menu-item">
+                <li class="menu-item" data-tab="services">
                     <a href="javascript:void(0)"><i class="fa-solid fa-cubes"></i>Services</a>
                 </li>
-                <li class="menu-item">
+                <li class="menu-item" data-tab="messages">
                     <a href="javascript:void(0)"><i class="fa-solid fa-envelope"></i>Messages</a>
                 </li>
-                <li class="menu-item">
+                <li class="menu-item" data-tab="profile">
                     <a href="javascript:void(0)"><i class="fa-solid fa-user"></i>Profile</a>
                 </li>
-                <li class="menu-item">
+                <li class="menu-item" data-tab="settings">
                     <a href="javascript:void(0)"><i class="fa-solid fa-gear"></i>Settings</a>
                 </li>
             </ul>
 
             <div class="sidebar-footer">
                 <li class="menu-item menu-item-logout" style="list-style: none;">
-                    <a href="javascript:void(0)" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+                    <a href="javascript:void(0)" onclick="handleLogout()"><i
+                            class="fa-solid fa-right-from-bracket"></i>Logout</a>
                 </li>
             </div>
         </aside>
 
         <!-- MAIN CONTAINER -->
         <main class="dash-main">
-            
+
             <!-- TOP BAR -->
             <header class="dash-topbar">
                 <div class="topbar-left">
@@ -95,10 +95,11 @@
 
                     <!-- Profile dropdown widget -->
                     <div class="profile-widget">
-                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100" alt="Client Avatar" class="profile-avatar">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100"
+                            alt="Client Avatar" class="profile-avatar">
                         <div class="profile-info">
                             <span class="profile-name">Christina Mercer</span>
-                            <span class="profile-role">Product Lead</span>
+                            <span class="profile-role">Client</span>
                         </div>
                     </div>
                 </div>
@@ -106,185 +107,665 @@
 
             <!-- CONTENT AREA -->
             <div class="dash-content">
-                
-                <!-- Page Header -->
-                <div class="dash-page-header">
-                    <h2 class="dash-page-title">Client Workspace</h2>
-                    <p class="dash-page-subtitle">Track project progress, deliverables, and agency resources.</p>
+
+                <!-- TAB 1: DASHBOARD -->
+                <div id="tab-dashboard" class="dash-tab-content active">
+                    <!-- Page Header -->
+                    <div class="dash-page-header">
+                        <h2 class="dash-page-title">Client Workspace</h2>
+                        <p class="dash-page-subtitle">Track project progress, deliverables, and agency resources.</p>
+                    </div>
+
+                    <!-- CARDS GRID -->
+                    <div class="dash-grid">
+
+                        <!-- CARD 1: WELCOME CARD -->
+                        <div class="dash-card card-welcome grid-span-2">
+                            <h3 class="welcome-title">Welcome back, Christina!</h3>
+                            <p class="welcome-text">Your digital transformation projects are tracking on schedule. We
+                                have updated your high-fidelity UI prototypes for the e-Commerce overhaul. Review the
+                                design system changes or coordinate with your Account Manager.</p>
+                            <a href="javascript:void(0)" onclick="switchTab('projects')" class="btn-dash">Review
+                                Prototypes</a>
+                        </div>
+
+                        <!-- CARD 2: STATISTICS CARD -->
+                        <div class="dash-card">
+                            <h4 class="card-title">Project Statistics<i class="fa-solid fa-chart-simple"></i></h4>
+                            <div class="stat-wrapper">
+                                <span class="stat-value">94.8%</span>
+                                <span class="stat-change change-up"><i
+                                        class="fa-solid fa-arrow-trend-up"></i>+2.4%</span>
+                            </div>
+                            <p class="stat-description" style="margin-bottom: 20px;">Average task completion efficiency
+                                this sprint.</p>
+
+                            <div class="stat-wrapper">
+                                <span class="stat-value">12 / 14</span>
+                            </div>
+                            <p class="stat-description">Deliverables completed in Phase 2 milestone.</p>
+                        </div>
+
+                        <!-- CARD 3: PROJECTS CARD -->
+                        <div class="dash-card grid-span-2">
+                            <h4 class="card-title">Active Projects <i class="fa-solid fa-briefcase"></i></h4>
+                            <ul class="dash-list">
+                                <li class="list-item">
+                                    <div class="item-left">
+                                        <div class="item-avatar"><i class="fa-solid fa-cart-shopping"></i></div>
+                                        <div class="item-details">
+                                            <h5 class="item-title">e-Commerce Platform Overhaul</h5>
+                                            <p class="item-subtitle">Phase 2: UI Design & Prototype review</p>
+                                        </div>
+                                    </div>
+                                    <span class="item-badge badge-pending">Review Pending</span>
+                                </li>
+                                <li class="list-item">
+                                    <div class="item-left">
+                                        <div class="item-avatar"><i class="fa-solid fa-palette"></i></div>
+                                        <div class="item-details">
+                                            <h5 class="item-title">Brand Identity Package</h5>
+                                            <p class="item-subtitle">Phase 3: Asset Delivery and guidelines</p>
+                                        </div>
+                                    </div>
+                                    <span class="item-badge badge-success">Completed</span>
+                                </li>
+                                <li class="list-item">
+                                    <div class="item-left">
+                                        <div class="item-avatar"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                                        <div class="item-details">
+                                            <h5 class="item-title">SEO & Growth Strategy</h5>
+                                            <p class="item-subtitle">Phase 1: Keyword Research & Competitor Audit</p>
+                                        </div>
+                                    </div>
+                                    <span class="item-badge badge-success">In Progress</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- CARD 4: PROGRESS CARD -->
+                        <div class="dash-card">
+                            <h4 class="card-title">Sprint Progress <i class="fa-solid fa-spinner"></i></h4>
+                            <div class="progress-list">
+                                <div class="progress-item">
+                                    <div class="progress-label-row">
+                                        <span class="progress-name">UX/UI Design prototypes</span>
+                                        <span class="progress-val">85%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-bar" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div class="progress-item">
+                                    <div class="progress-label-row">
+                                        <span class="progress-name">React Development</span>
+                                        <span class="progress-val">60%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-bar" style="width: 60%"></div>
+                                    </div>
+                                </div>
+                                <div class="progress-item">
+                                    <div class="progress-label-row">
+                                        <span class="progress-name">API Integrations</span>
+                                        <span class="progress-val">30%</span>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div class="progress-bar" style="width: 30%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CARD 5: MESSAGES CARD -->
+                        <div class="dash-card grid-span-2">
+                            <h4 class="card-title">Recent Communications <i class="fa-solid fa-comments"></i></h4>
+                            <ul class="dash-list">
+                                <li class="list-item" style="cursor:pointer;" onclick="switchTab('messages')">
+                                    <div class="item-left">
+                                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=100&h=100"
+                                            alt="Avatar" class="item-avatar-img">
+                                        <div class="item-details">
+                                            <h5 class="item-title">Elena Rostova (Account Manager)</h5>
+                                            <p class="item-subtitle">"I have scheduled our milestone review for Friday
+                                                morning at 10 AM. Let me know..."</p>
+                                        </div>
+                                    </div>
+                                    <span class="item-badge"
+                                        style="color: var(--dash-secondary); font-size: 0.75rem;">10m ago</span>
+                                </li>
+                                <li class="list-item" style="cursor:pointer;" onclick="switchTab('messages')">
+                                    <div class="item-left">
+                                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=100&h=100"
+                                            alt="Avatar" class="item-avatar-img">
+                                        <div class="item-details">
+                                            <h5 class="item-title">Marcus Vance (Technical Lead)</h5>
+                                            <p class="item-subtitle">"The backend endpoints are ready for staging
+                                                integration. We have updated CORS policies..."</p>
+                                        </div>
+                                    </div>
+                                    <span class="item-badge"
+                                        style="color: var(--dash-text-muted); font-size: 0.75rem;">2h ago</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- CARD 6: CALENDAR CARD -->
+                        <div class="dash-card">
+                            <h4 class="card-title">Agency Calendar <i class="fa-solid fa-calendar-days"></i></h4>
+                            <div class="calendar-widget">
+                                <div class="calendar-header">
+                                    <span>July 2026</span>
+                                    <div style="display:flex; gap: 8px; color: var(--dash-text-muted);">
+                                        <i class="fa-solid fa-chevron-left" style="cursor:pointer;"></i>
+                                        <i class="fa-solid fa-chevron-right" style="cursor:pointer;"></i>
+                                    </div>
+                                </div>
+
+                                <div class="calendar-days-grid">
+                                    <span class="cal-day-label">S</span>
+                                    <span class="cal-day-label">M</span>
+                                    <span class="cal-day-label">T</span>
+                                    <span class="cal-day-label">W</span>
+                                    <span class="cal-day-label">T</span>
+                                    <span class="cal-day-label">F</span>
+                                    <span class="cal-day-label">S</span>
+
+                                    <span class="cal-day">28</span>
+                                    <span class="cal-day">29</span>
+                                    <span class="cal-day">30</span>
+                                    <span class="cal-day">1</span>
+                                    <span class="cal-day">2</span>
+                                    <span class="cal-day">3</span>
+                                    <span class="cal-day">4</span>
+
+                                    <span class="cal-day">5</span>
+                                    <span class="cal-day">6</span>
+                                    <span class="cal-day">7</span>
+                                    <!-- Active loaded day -->
+                                    <span class="cal-day active">8</span>
+                                    <span class="cal-day">9</span>
+                                    <span class="cal-day has-event">10</span>
+                                    <span class="cal-day">11</span>
+
+                                    <span class="cal-day">12</span>
+                                    <span class="cal-day">13</span>
+                                    <span class="cal-day">14</span>
+                                    <span class="cal-day has-event">15</span>
+                                    <span class="cal-day">16</span>
+                                    <span class="cal-day">17</span>
+                                    <span class="cal-day">18</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
 
-                <!-- CARDS GRID -->
-                <div class="dash-grid">
-                    
-                    <!-- CARD 1: WELCOME CARD -->
-                    <div class="dash-card card-welcome grid-span-2">
-                        <h3 class="welcome-title">Welcome back, Christina!</h3>
-                        <p class="welcome-text">Your digital transformation projects are tracking on schedule. We have updated your high-fidelity UI prototypes for the e-Commerce overhaul. Review the design system changes or coordinate with your Account Manager.</p>
-                        <a href="javascript:void(0)" class="btn-dash">Review Prototypes</a>
+                <!-- TAB 2: PROJECTS -->
+                <div id="tab-projects" class="dash-tab-content" style="display: none;">
+                    <div class="dash-page-header">
+                        <h2 class="dash-page-title">My Projects</h2>
+                        <p class="dash-page-subtitle">Review active design cycles, code development sprints, and release
+                            dates.</p>
                     </div>
 
-                    <!-- CARD 2: STATISTICS CARD -->
-                    <div class="dash-card">
-                        <h4 class="card-title">Project Statistics<i class="fa-solid fa-chart-simple"></i></h4>
-                        <div class="stat-wrapper">
-                            <span class="stat-value">94.8%</span>
-                            <span class="stat-change change-up"><i class="fa-solid fa-arrow-trend-up"></i>+2.4%</span>
-                        </div>
-                        <p class="stat-description" style="margin-bottom: 20px;">Average task completion efficiency this sprint.</p>
-                        
-                        <div class="stat-wrapper">
-                            <span class="stat-value">12 / 14</span>
-                        </div>
-                        <p class="stat-description">Deliverables completed in Phase 2 milestone.</p>
-                    </div>
-
-                    <!-- CARD 3: PROJECTS CARD -->
-                    <div class="dash-card grid-span-2">
-                        <h4 class="card-title">Active Projects <i class="fa-solid fa-briefcase"></i></h4>
-                        <ul class="dash-list">
-                            <li class="list-item">
-                                <div class="item-left">
-                                    <div class="item-avatar"><i class="fa-solid fa-cart-shopping"></i></div>
-                                    <div class="item-details">
-                                        <h5 class="item-title">e-Commerce Platform Overhaul</h5>
-                                        <p class="item-subtitle">Phase 2: UI Design & Prototype review</p>
-                                    </div>
-                                </div>
-                                <span class="item-badge badge-pending">Review Pending</span>
-                            </li>
-                            <li class="list-item">
-                                <div class="item-left">
-                                    <div class="item-avatar"><i class="fa-solid fa-palette"></i></div>
-                                    <div class="item-details">
-                                        <h5 class="item-title">Brand Identity Package</h5>
-                                        <p class="item-subtitle">Phase 3: Asset Delivery and guidelines</p>
-                                    </div>
-                                </div>
-                                <span class="item-badge badge-success">Completed</span>
-                            </li>
-                            <li class="list-item">
-                                <div class="item-left">
-                                    <div class="item-avatar"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                                    <div class="item-details">
-                                        <h5 class="item-title">SEO & Growth Strategy</h5>
-                                        <p class="item-subtitle">Phase 1: Keyword Research & Competitor Audit</p>
-                                    </div>
-                                </div>
-                                <span class="item-badge badge-success">In Progress</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- CARD 4: PROGRESS CARD -->
-                    <div class="dash-card">
-                        <h4 class="card-title">Sprint Progress <i class="fa-solid fa-spinner"></i></h4>
-                        <div class="progress-list">
-                            <div class="progress-item">
+                    <div class="dash-grid">
+                        <!-- Project 1 -->
+                        <div class="dash-card">
+                            <h4 class="card-title">e-Commerce Platform <span class="item-badge badge-pending">UI
+                                    Review</span></h4>
+                            <p class="stat-description" style="margin-bottom: 15px;">Custom design and development of
+                                digital catalog, check-out flows, and client billing portal.</p>
+                            <div class="progress-item" style="margin-bottom: 20px;">
                                 <div class="progress-label-row">
-                                    <span class="progress-name">UX/UI Design prototypes</span>
+                                    <span class="progress-name">Project Progress</span>
                                     <span class="progress-val">85%</span>
                                 </div>
                                 <div class="progress-track">
                                     <div class="progress-bar" style="width: 85%"></div>
                                 </div>
                             </div>
-                            <div class="progress-item">
-                                <div class="progress-label-row">
-                                    <span class="progress-name">React Development</span>
-                                    <span class="progress-val">60%</span>
-                                </div>
-                                <div class="progress-track">
-                                    <div class="progress-bar" style="width: 60%"></div>
+                            <div
+                                style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--dash-text-muted); margin-bottom: 20px;">
+                                <span>Deadline: <strong>Aug 15, 2026</strong></span>
+                                <div style="display:flex; gap:-8px;">
+                                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=30&h=30"
+                                        alt="team"
+                                        style="width:24px; height:24px; border-radius:50%; border:2px solid var(--dash-bg);">
+                                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=30&h=30"
+                                        alt="team"
+                                        style="width:24px; height:24px; border-radius:50%; border:2px solid var(--dash-bg); margin-left:-6px;">
                                 </div>
                             </div>
-                            <div class="progress-item">
+                            <button class="dash-btn dash-btn-outline dash-btn-sm" style="width:100%;">View Project
+                                Details</button>
+                        </div>
+
+                        <!-- Project 2 -->
+                        <div class="dash-card">
+                            <h4 class="card-title">Brand Identity Package <span
+                                    class="item-badge badge-success">Completed</span></h4>
+                            <p class="stat-description" style="margin-bottom: 15px;">Complete rebranding including
+                                primary logo, typeface style sheet, style guides, and pitch deck guides.</p>
+                            <div class="progress-item" style="margin-bottom: 20px;">
                                 <div class="progress-label-row">
-                                    <span class="progress-name">API Integrations</span>
-                                    <span class="progress-val">30%</span>
+                                    <span class="progress-name">Project Progress</span>
+                                    <span class="progress-val">100%</span>
                                 </div>
                                 <div class="progress-track">
-                                    <div class="progress-bar" style="width: 30%"></div>
+                                    <div class="progress-bar" style="width: 100%"></div>
                                 </div>
+                            </div>
+                            <div
+                                style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--dash-text-muted); margin-bottom: 20px;">
+                                <span>Deadline: <strong>Completed</strong></span>
+                                <div style="display:flex; gap:-8px;">
+                                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=30&h=30"
+                                        alt="team"
+                                        style="width:24px; height:24px; border-radius:50%; border:2px solid var(--dash-bg);">
+                                </div>
+                            </div>
+                            <button class="dash-btn dash-btn-outline dash-btn-sm" style="width:100%;">View Assets
+                                Folder</button>
+                        </div>
+
+                        <!-- Project 3 -->
+                        <div class="dash-card">
+                            <h4 class="card-title">SEO & Growth Strategy <span class="item-badge badge-success"
+                                    style="color:var(--dash-secondary); border-color:var(--dash-secondary);">In
+                                    Progress</span></h4>
+                            <p class="stat-description" style="margin-bottom: 15px;">Search rank audits, content
+                                marketing schedules, organic backlink builder, and click funnel optimizations.</p>
+                            <div class="progress-item" style="margin-bottom: 20px;">
+                                <div class="progress-label-row">
+                                    <span class="progress-name">Project Progress</span>
+                                    <span class="progress-val">35%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="width: 35%"></div>
+                                </div>
+                            </div>
+                            <div
+                                style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--dash-text-muted); margin-bottom: 20px;">
+                                <span>Deadline: <strong>Sept 10, 2026</strong></span>
+                                <div style="display:flex; gap:-8px;">
+                                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=30&h=30"
+                                        alt="team"
+                                        style="width:24px; height:24px; border-radius:50%; border:2px solid var(--dash-bg);">
+                                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=30&h=30"
+                                        alt="team"
+                                        style="width:24px; height:24px; border-radius:50%; border:2px solid var(--dash-bg); margin-left:-6px;">
+                                </div>
+                            </div>
+                            <button class="dash-btn dash-btn-outline dash-btn-sm" style="width:100%;">View Growth
+                                Charts</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: SERVICES -->
+                <div id="tab-services" class="dash-tab-content" style="display: none;">
+                    <div class="dash-page-header">
+                        <h2 class="dash-page-title">My Purchased Services</h2>
+                        <p class="dash-page-subtitle">Oversee purchased packages, renewal metrics, and download service
+                            agreements.</p>
+                    </div>
+
+                    <div class="dash-grid">
+                        <!-- Purchased Services List -->
+                        <div class="dash-card grid-span-2">
+                            <h4 class="card-title">Services Overview <i class="fa-solid fa-cubes"></i></h4>
+                            <ul class="dash-list">
+                                <li class="list-item">
+                                    <div class="item-left">
+                                        <div class="item-avatar"><i class="fa-solid fa-code"></i></div>
+                                        <div class="item-details">
+                                            <h5 class="item-title">Enterprise Web App Development</h5>
+                                            <p class="item-subtitle">Active subscription — Next renewal July 31, 2026
+                                                ($8,500/mo)</p>
+                                        </div>
+                                    </div>
+                                    <span class="item-badge badge-success">Active</span>
+                                </li>
+                                <li class="list-item">
+                                    <div class="item-left">
+                                        <div class="item-avatar"><i class="fa-solid fa-palette"></i></div>
+                                        <div class="item-details">
+                                            <h5 class="item-title">UX/UI Audit & Design System Retainer</h5>
+                                            <p class="item-subtitle">Active subscription — Next renewal August 15, 2026
+                                                ($4,000/mo)</p>
+                                        </div>
+                                    </div>
+                                    <span class="item-badge badge-success">Active</span>
+                                </li>
+                                <li class="list-item">
+                                    <div class="item-left">
+                                        <div class="item-avatar"><i class="fa-solid fa-magnifying-glass-chart"></i>
+                                        </div>
+                                        <div class="item-details">
+                                            <h5 class="item-title">Organic SEO Growth Package</h5>
+                                            <p class="item-subtitle">Setup configuration phase — Next renewal Sept 1,
+                                                2026 ($2,500/mo)</p>
+                                        </div>
+                                    </div>
+                                    <span class="item-badge badge-pending">Pending Setup</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Upgrade Plan Card -->
+                        <div class="dash-card">
+                            <h4 class="card-title">Retainer Scope <i class="fa-solid fa-award"></i></h4>
+                            <p class="welcome-title" style="font-size: 1.1rem; margin-bottom: 10px;">Growth Partner Tier
+                            </p>
+                            <p class="stat-description" style="margin-bottom: 20px;">Your active retainer allocates 80
+                                engineering hours and 40 product design hours monthly.</p>
+                            <button class="dash-btn dash-btn-primary" style="width:100%;">Upgrade Retainer Tier</button>
+                        </div>
+
+                        <!-- Invoices Download -->
+                        <div class="dash-card grid-span-3">
+                            <h4 class="card-title">Payment & Billing History <i
+                                    class="fa-solid fa-file-invoice-dollar"></i></h4>
+                            <div class="dash-table-wrapper">
+                                <table class="dash-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Invoice ID</th>
+                                            <th>Service details</th>
+                                            <th>Billing Period</th>
+                                            <th>Amount Charged</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>#INV-2046</td>
+                                            <td>Web App Development — July 2026 billing cycle</td>
+                                            <td>Jul 01, 2026 — Jul 31, 2026</td>
+                                            <td><strong>$8,500.00</strong></td>
+                                            <td><a href="javascript:void(0)"
+                                                    class="dash-btn dash-btn-outline dash-btn-sm"
+                                                    style="padding:0 12px; height:28px;"><i
+                                                        class="fa-solid fa-arrow-down-to-bracket"></i> PDF</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>#INV-2035</td>
+                                            <td>UX/UI Design Audit & Prototype setups</td>
+                                            <td>Jun 15, 2026 — Jul 15, 2026</td>
+                                            <td><strong>$4,000.00</strong></td>
+                                            <td><a href="javascript:void(0)"
+                                                    class="dash-btn dash-btn-outline dash-btn-sm"
+                                                    style="padding:0 12px; height:28px;"><i
+                                                        class="fa-solid fa-arrow-down-to-bracket"></i> PDF</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>#INV-1980</td>
+                                            <td>Organic SEO funnels & competitor rank index</td>
+                                            <td>Jun 01, 2026 — Jun 30, 2026</td>
+                                            <td><strong>$2,500.00</strong></td>
+                                            <td><a href="javascript:void(0)"
+                                                    class="dash-btn dash-btn-outline dash-btn-sm"
+                                                    style="padding:0 12px; height:28px;"><i
+                                                        class="fa-solid fa-arrow-down-to-bracket"></i> PDF</a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- CARD 5: MESSAGES CARD -->
-                    <div class="dash-card grid-span-2">
-                        <h4 class="card-title">Recent Communications <i class="fa-solid fa-comments"></i></h4>
-                        <ul class="dash-list">
-                            <li class="list-item">
-                                <div class="item-left">
-                                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=100&h=100" alt="Avatar" class="item-avatar-img">
-                                    <div class="item-details">
-                                        <h5 class="item-title">Elena Rostova (Account Manager)</h5>
-                                        <p class="item-subtitle">"I have scheduled our milestone review for Friday morning at 10 AM. Let me know..."</p>
-                                    </div>
-                                </div>
-                                <span class="item-badge" style="color: var(--dash-secondary); font-size: 0.75rem;">10m ago</span>
-                            </li>
-                            <li class="list-item">
-                                <div class="item-left">
-                                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=100&h=100" alt="Avatar" class="item-avatar-img">
-                                    <div class="item-details">
-                                        <h5 class="item-title">Marcus Vance (Technical Lead)</h5>
-                                        <p class="item-subtitle">"The backend endpoints are ready for staging integration. We have updated CORS policies..."</p>
-                                    </div>
-                                </div>
-                                <span class="item-badge" style="color: var(--dash-text-muted); font-size: 0.75rem;">2h ago</span>
-                            </li>
-                        </ul>
+                <!-- TAB 4: MESSAGES -->
+                <div id="tab-messages" class="dash-tab-content" style="display: none;">
+                    <div class="dash-page-header">
+                        <h2 class="dash-page-title">Client Support Room</h2>
+                        <p class="dash-page-subtitle">Chat in real-time with Aether's engineers, designers, and project
+                            coordinator.</p>
                     </div>
 
-                    <!-- CARD 6: CALENDAR CARD -->
-                    <div class="dash-card">
-                        <h4 class="card-title">Agency Calendar <i class="fa-solid fa-calendar-days"></i></h4>
-                        <div class="calendar-widget">
-                            <div class="calendar-header">
-                                <span>July 2026</span>
-                                <div style="display:flex; gap: 8px; color: var(--dash-text-muted);">
-                                    <i class="fa-solid fa-chevron-left" style="cursor:pointer;"></i>
-                                    <i class="fa-solid fa-chevron-right" style="cursor:pointer;"></i>
+                    <div class="chat-layout">
+                        <!-- Sidebar conversations -->
+                        <div class="chat-sidebar">
+                            <div class="chat-sidebar-search">
+                                <div class="table-search-box" style="width:100%;">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <input type="text" class="search-input" placeholder="Search conversations...">
                                 </div>
                             </div>
-                            
-                            <div class="calendar-days-grid">
-                                <span class="cal-day-label">S</span>
-                                <span class="cal-day-label">M</span>
-                                <span class="cal-day-label">T</span>
-                                <span class="cal-day-label">W</span>
-                                <span class="cal-day-label">T</span>
-                                <span class="cal-day-label">F</span>
-                                <span class="cal-day-label">S</span>
-                                
-                                <span class="cal-day">28</span>
-                                <span class="cal-day">29</span>
-                                <span class="cal-day">30</span>
-                                <span class="cal-day">1</span>
-                                <span class="cal-day">2</span>
-                                <span class="cal-day">3</span>
-                                <span class="cal-day">4</span>
-                                
-                                <span class="cal-day">5</span>
-                                <span class="cal-day">6</span>
-                                <span class="cal-day">7</span>
-                                <!-- Active loaded day -->
-                                <span class="cal-day active">8</span>
-                                <span class="cal-day">9</span>
-                                <span class="cal-day has-event">10</span>
-                                <span class="cal-day">11</span>
-                                
-                                <span class="cal-day">12</span>
-                                <span class="cal-day">13</span>
-                                <span class="cal-day">14</span>
-                                <span class="cal-day has-event">15</span>
-                                <span class="cal-day">16</span>
-                                <span class="cal-day">17</span>
-                                <span class="cal-day">18</span>
+                            <div class="chat-threads-list">
+                                <div class="chat-thread-item active">
+                                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=60&h=60"
+                                        alt="Elena" class="chat-thread-avatar">
+                                    <div class="chat-thread-details">
+                                        <h5 class="chat-thread-name">Elena Rostova (Account Manager)</h5>
+                                        <p class="chat-thread-msg">I have scheduled our milestone review for...</p>
+                                    </div>
+                                </div>
+                                <div class="chat-thread-item">
+                                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=60&h=60"
+                                        alt="Marcus" class="chat-thread-avatar">
+                                    <div class="chat-thread-details">
+                                        <h5 class="chat-thread-name">Marcus Vance (Technical Lead)</h5>
+                                        <p class="chat-thread-msg">The staging endpoints are ready for...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Chat -->
+                        <div class="chat-main">
+                            <div class="chat-header">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=60&h=60"
+                                    alt="Elena" class="chat-thread-avatar" style="width:40px; height:40px;">
+                                <div>
+                                    <h4 class="chat-header-name">Elena Rostova</h4>
+                                    <span class="chat-header-status">Active Online</span>
+                                </div>
+                            </div>
+
+                            <div class="chat-messages-container">
+                                <div class="chat-bubble-wrapper received">
+                                    <div class="chat-bubble">
+                                        Hi Christina! I wanted to check in on the prototype reviews. Have you had a
+                                        chance to look at the new check-out flow screens?
+                                    </div>
+                                    <span class="chat-bubble-time">10:15 AM</span>
+                                </div>
+
+                                <div class="chat-bubble-wrapper sent">
+                                    <div class="chat-bubble">
+                                        Hi Elena! Yes, the flow looks much cleaner now. The step wizard reduces checkout
+                                        fatigue. We'll sign off on these by Friday.
+                                    </div>
+                                    <span class="chat-bubble-time">10:32 AM</span>
+                                </div>
+
+                                <div class="chat-bubble-wrapper received">
+                                    <div class="chat-bubble">
+                                        Great to hear! I scheduled our milestone review for Friday morning at 10 AM to
+                                        finalize sign-off. Let me know if that time works.
+                                    </div>
+                                    <span class="chat-bubble-time">10:45 AM</span>
+                                </div>
+                            </div>
+
+                            <div class="chat-input-container">
+                                <input type="text" class="dash-input"
+                                    placeholder="Type your message to the team here...">
+                                <button class="dash-btn dash-btn-primary"><i class="fa-solid fa-paper-plane"></i>
+                                    Send</button>
                             </div>
                         </div>
                     </div>
+                </div>
 
+                <!-- TAB 5: PROFILE -->
+                <div id="tab-profile" class="dash-tab-content" style="display: none;">
+                    <div class="dash-page-header">
+                        <h2 class="dash-page-title">Profile Management</h2>
+                        <p class="dash-page-subtitle">Configure personal contact data, change security keys, and manage
+                            workspace badges.</p>
+                    </div>
+
+                    <div class="dash-grid">
+                        <!-- Profile Form -->
+                        <div class="dash-card grid-span-2">
+                            <h4 class="card-title">Personal Settings <i class="fa-solid fa-id-card"></i></h4>
+                            <form class="dash-form" onsubmit="event.preventDefault();">
+                                <div class="profile-pic-container">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100"
+                                        alt="Profile" class="profile-pic-preview">
+                                    <div class="profile-pic-upload">
+                                        <span class="dash-label">Upload Profile Picture</span>
+                                        <div style="display:flex; gap:10px;">
+                                            <button class="dash-btn dash-btn-outline dash-btn-sm">Choose File</button>
+                                            <button class="dash-btn dash-btn-outline dash-btn-sm"
+                                                style="color:#EF4444; border-color:rgba(239,68,68,0.2);">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="dash-form-group-row">
+                                    <div class="dash-form-group">
+                                        <label class="dash-label">Full Name</label>
+                                        <input type="text" class="dash-input" value="Christina Mercer">
+                                    </div>
+                                    <div class="dash-form-group">
+                                        <label class="dash-label">Email Address</label>
+                                        <input type="email" class="dash-input" value="christina@mercer.com" disabled>
+                                    </div>
+                                </div>
+                                <div class="dash-form-group-row">
+                                    <div class="dash-form-group">
+                                        <label class="dash-label">Phone Number</label>
+                                        <input type="text" class="dash-input" value="+1 555-980-3240">
+                                    </div>
+                                    <div class="dash-form-group">
+                                        <label class="dash-label">Company Name</label>
+                                        <input type="text" class="dash-input" value="Mercer Digital Ltd.">
+                                    </div>
+                                </div>
+                                <button type="submit" class="dash-btn dash-btn-primary"
+                                    style="align-self: flex-start;">Save Profile Details</button>
+                            </form>
+                        </div>
+
+                        <!-- Password Security Card -->
+                        <div class="dash-card">
+                            <h4 class="card-title">Change Password <i class="fa-solid fa-key"></i></h4>
+                            <form class="dash-form" onsubmit="event.preventDefault();">
+                                <div class="dash-form-group">
+                                    <label class="dash-label">Current Password</label>
+                                    <input type="password" class="dash-input" placeholder="••••••••">
+                                </div>
+                                <div class="dash-form-group">
+                                    <label class="dash-label">New Password</label>
+                                    <input type="password" class="dash-input" placeholder="Min. 8 characters">
+                                </div>
+                                <div class="dash-form-group">
+                                    <label class="dash-label">Confirm New Password</label>
+                                    <input type="password" class="dash-input" placeholder="Match new password">
+                                </div>
+                                <button type="submit" class="dash-btn dash-btn-outline" style="width:100%;">Update
+                                    Security Password</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 6: SETTINGS -->
+                <div id="tab-settings" class="dash-tab-content" style="display: none;">
+                    <div class="dash-page-header">
+                        <h2 class="dash-page-title">Workspace Settings</h2>
+                        <p class="dash-page-subtitle">Configure email summaries, dark mode toggles, system time zones,
+                            and data privacy options.</p>
+                    </div>
+
+                    <div class="dash-grid">
+                        <!-- Preferences toggles -->
+                        <div class="dash-card grid-span-2">
+                            <h4 class="card-title">Personal Preferences <i class="fa-solid fa-sliders"></i></h4>
+                            <div class="toggle-switch-container">
+                                <div class="toggle-switch-details">
+                                    <span class="toggle-switch-title">Dark Theme Default</span>
+                                    <span class="toggle-switch-subtitle">Enable high-performance luxury dark mode
+                                        visuals.</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-switch-container">
+                                <div class="toggle-switch-details">
+                                    <span class="toggle-switch-title">Email Notification Alerts</span>
+                                    <span class="toggle-switch-subtitle">Receive sprint deadline alerts and deliverable
+                                        reminders via email.</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-switch-container">
+                                <div class="toggle-switch-details">
+                                    <span class="toggle-switch-title">Weekly Progress Summaries</span>
+                                    <span class="toggle-switch-subtitle">Get detailed PDF task reports and account
+                                        summaries every Friday.</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-switch-container">
+                                <div class="toggle-switch-details">
+                                    <span class="toggle-switch-title">Two-Factor Authentication (2FA)</span>
+                                    <span class="toggle-switch-subtitle">Enforce mobile verification codes on every
+                                        system login.</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- System variables -->
+                        <div class="dash-card">
+                            <h4 class="card-title">System Settings <i class="fa-solid fa-gears"></i></h4>
+                            <form class="dash-form" onsubmit="event.preventDefault();">
+                                <div class="dash-form-group">
+                                    <label class="dash-label">Preferred Language</label>
+                                    <select class="dash-select">
+                                        <option value="en">English (US)</option>
+                                        <option value="es">Español (ES)</option>
+                                        <option value="fr">Français (FR)</option>
+                                        <option value="de">Deutsch (DE)</option>
+                                    </select>
+                                </div>
+                                <div class="dash-form-group">
+                                    <label class="dash-label">Workspace Time Zone</label>
+                                    <select class="dash-select">
+                                        <option value="est">EST (GMT -5:00)</option>
+                                        <option value="gmt">GMT (GMT +0:00)</option>
+                                        <option value="cet">CET (GMT +1:00)</option>
+                                        <option value="ist">IST (GMT +5:30)</option>
+                                    </select>
+                                </div>
+                                <div class="dash-form-group">
+                                    <label class="dash-label">Data Privacy Level</label>
+                                    <select class="dash-select">
+                                        <option value="high">High Security (Confidential)</option>
+                                        <option value="standard">Standard Sharing</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="dash-btn dash-btn-primary" style="width:100%;">Save
+                                    Settings Configuration</button>
+                            </form>
+                        </div>
+                    </div>
                 </div>
 
             </div>

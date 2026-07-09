@@ -3,8 +3,8 @@
  * Features: Dynamic DOM Injection, Smooth Height Transitions, Sequential Slider, Regex Validations, Password Strength Indicator
  */
 
-(function() {
-    
+(function () {
+
     let lastActiveElement = null;
     let currentRole = 'user'; // Defaults to user role
 
@@ -15,7 +15,7 @@
         const overlay = document.createElement('div');
         overlay.id = 'auth-modal-overlay';
         overlay.className = 'auth-modal-overlay';
-        
+
         // Setup internal markup
         overlay.innerHTML = `
             <div class="auth-modal-card" id="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="auth-card-title">
@@ -25,8 +25,8 @@
                 
                 <!-- Logo & Heading -->
                 <div class="auth-header">
-                    <img src="assets/logo/logo.webp" alt="Stackly Logo" class="auth-logo">
-                    <h2 class="auth-title" id="auth-card-title">Welcome to Stackly</h2>
+        
+                    <h2 class="auth-title" id="auth-card-title">Welcome</h2>
                     <p class="auth-subtitle" id="auth-card-subtitle">Login to continue</p>
                 </div>
 
@@ -83,7 +83,7 @@
 
                                 <!-- Submit -->
                                 <button type="submit" class="btn-submit" id="btn-login-submit">
-                                    <span>Access Client Dashboard</span>
+                                    <span>submit</span>
                                 </button>
 
                                 <p class="auth-switch-text">Don't have an account? <a href="javascript:void(0)" onclick="showSignupForm()">Sign Up</a></p>
@@ -242,7 +242,7 @@
 
             </div>
         `;
-        
+
         document.body.appendChild(overlay);
 
         // Bind inner event listeners
@@ -254,7 +254,7 @@
         // Setup tab buttons click triggers
         const tabUser = document.getElementById('auth-tab-user');
         const tabAdmin = document.getElementById('auth-tab-admin');
-        
+
         tabUser.addEventListener('click', () => switchAuthRole('user'));
         tabAdmin.addEventListener('click', () => switchAuthRole('admin'));
 
@@ -305,7 +305,7 @@
         if (!tabUser || !tabAdmin || !submitBtn) return;
 
         currentRole = role;
-        
+
         if (role === 'user') {
             tabUser.classList.add('active');
             tabAdmin.classList.remove('active');
@@ -377,7 +377,7 @@
                 });
             }
         });
-        
+
         // Ensure close button is focusable
         const closeBtn = document.getElementById('auth-modal-close');
         if (closeBtn) closeBtn.removeAttribute('tabindex');
@@ -402,11 +402,11 @@
         // Measure heights dynamically
         const header = card.querySelector('.auth-header');
         const tabs = document.getElementById('auth-modal-tabs');
-        
+
         const headerHeight = header ? header.offsetHeight + parseFloat(window.getComputedStyle(header).marginBottom) : 0;
         const tabsHeight = (tabs && !tabs.classList.contains('hidden')) ? tabs.offsetHeight + parseFloat(window.getComputedStyle(tabs).marginBottom) : 0;
         const paneHeight = activePane.scrollHeight;
-        
+
         // Calculate padding of card
         const cardStyle = window.getComputedStyle(card);
         const paddingY = parseFloat(cardStyle.paddingTop) + parseFloat(cardStyle.paddingBottom);
@@ -437,17 +437,17 @@
     // Validations: Login
     function validateLogin(e) {
         e.preventDefault();
-        
+
         const emailInput = document.getElementById('modal-login-email');
         const passwordInput = document.getElementById('modal-login-password');
-        
+
         const emailError = document.getElementById('modal-login-email-error');
         const passwordError = document.getElementById('modal-login-password-error');
 
         if (!emailInput || !passwordInput || !emailError || !passwordError) return;
 
         let isValid = true;
-        
+
         // Reset validation layouts
         emailError.style.display = 'none';
         passwordError.style.display = 'none';
@@ -479,6 +479,25 @@
         }
 
         if (isValid) {
+            // Retrieve name from email or lookup registration database
+            const emailVal = emailInput.value.trim();
+            let loggedInName = '';
+
+            try {
+                const registeredUsers = JSON.parse(localStorage.getItem('stackly_registered_users')) || {};
+                loggedInName = registeredUsers[emailVal.toLowerCase()];
+            } catch (e) { }
+
+            if (!loggedInName) {
+                const namePart = emailVal.split('@')[0];
+                const cleanName = namePart.replace(/[._\-0-9]+/g, ' ').trim();
+                loggedInName = cleanName.split(/\s+/).map(word => {
+                    return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+                }).join(' ');
+            }
+
+            localStorage.setItem('stackly_logged_in_name', loggedInName);
+
             // Trigger processing spinner
             const submitBtn = document.getElementById('btn-login-submit');
             submitBtn.disabled = true;
@@ -568,6 +587,15 @@
         }
 
         if (isValid) {
+            const nameVal = nameInput.value.trim();
+            const emailVal = emailInput.value.trim();
+
+            try {
+                const registeredUsers = JSON.parse(localStorage.getItem('stackly_registered_users')) || {};
+                registeredUsers[emailVal.toLowerCase()] = nameVal;
+                localStorage.setItem('stackly_registered_users', JSON.stringify(registeredUsers));
+            } catch (e) { }
+
             const submitBtn = document.getElementById('btn-signup-submit');
             submitBtn.disabled = true;
             submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating Account...';
@@ -639,7 +667,7 @@
 
         const val = input.value;
         strengthBarContainer.className = 'pwd-strength-container'; // Reset classes
-        
+
         if (val.length === 0) {
             strengthLabel.textContent = 'Password Strength';
             return;
@@ -680,17 +708,17 @@
     function openLoginModal() {
         // Initialize HTML modal on demand if missing
         injectAuthModal();
-        
+
         lastActiveElement = document.activeElement;
 
         const overlay = document.getElementById('auth-modal-overlay');
         if (overlay) {
             overlay.classList.add('open');
             document.body.style.overflow = 'hidden'; // lock scrolling
-            
+
             // Go to login pane by default
             showLoginForm();
-            
+
             // Focus on first input
             setTimeout(() => {
                 const emailInput = document.getElementById('modal-login-email');
@@ -704,7 +732,7 @@
         if (overlay) {
             overlay.classList.remove('open');
             document.body.style.overflow = ''; // unlock scrolling
-            
+
             // Restore focus to pre-modal trigger
             if (lastActiveElement) {
                 lastActiveElement.focus();
@@ -725,20 +753,20 @@
     function clearErrors() {
         const overlay = document.getElementById('auth-modal-overlay');
         if (!overlay) return;
-        
+
         const inputs = overlay.querySelectorAll('.form-input');
         inputs.forEach(inp => {
             inp.classList.remove('is-invalid');
         });
-        
+
         const errors = overlay.querySelectorAll('.error-msg');
         errors.forEach(err => {
             err.style.display = 'none';
         });
-        
+
         const termsError = document.getElementById('modal-signup-terms-error');
         if (termsError) termsError.style.display = 'none';
-        
+
         const termsInput = document.getElementById('modal-signup-terms');
         if (termsInput) termsInput.classList.remove('is-invalid');
     }
@@ -749,7 +777,7 @@
 
         const card = document.getElementById('auth-modal-card');
         const focusableElements = card.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-        
+
         const visibleFocusable = Array.from(focusableElements).filter(el => {
             return el.offsetWidth > 0 && el.offsetHeight > 0 && el.getAttribute('tabindex') !== '-1' && !el.disabled;
         });
@@ -801,7 +829,7 @@
             // Strip href so standard navigation is blocked
             trigger.setAttribute('data-href', trigger.getAttribute('href'));
             trigger.setAttribute('href', 'javascript:void(0)');
-            
+
             // Bind open modal directly
             trigger.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -830,5 +858,13 @@
             checkUrlTrigger();
         });
     }
+
+    // Recalculate heights on browser resize or orientation change
+    window.addEventListener('resize', () => {
+        const overlay = document.getElementById('auth-modal-overlay');
+        if (overlay && overlay.classList.contains('open')) {
+            adjustHeight();
+        }
+    });
 
 })();

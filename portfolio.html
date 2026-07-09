@@ -95,19 +95,61 @@
     </header>
 
     <!-- --- MOBILE NAV FULLSCREEN --- -->
-    <div id="mobile-nav" class="mobile-nav">
-        <div class="mobile-menu">
-            <div class="mobile-item"><a href="index.html" class="mobile-link">Home</a></div>
-            <div class="mobile-item"><a href="about.html" class="mobile-link">About</a></div>
-            <div class="mobile-item"><a href="services.html" class="mobile-link">Services</a></div>
-            <div class="mobile-item"><a href="portfolio.html" class="mobile-link">Portfolio</a></div>
-            <div class="mobile-item"><a href="pricing.html" class="mobile-link">Pricing</a></div>
-            <div class="mobile-item"><a href="team.html" class="mobile-link">Team</a></div>
-            <div class="mobile-item"><a href="careers.html" class="mobile-link">Careers</a></div>
-            <div class="mobile-item"><a href="blog.html" class="mobile-link">Blog</a></div>
-            <div class="mobile-item"><a href="contact.html" class="mobile-link">Contact</a></div>
-            <div class="mobile-item"><a href="index.html#faq" class="mobile-link">FAQ</a></div>
-            <div class="mobile-item"><a href="login.html" class="mobile-link">Login</a></div>
+    <!-- --- MOBILE NAV FULLSCREEN --- -->
+    <div class="mobile-overlay" id="mobileOverlay">
+        <div class="mobile-overlay-noise"></div>
+
+        <div class="mobile-overlay-container" id="mobileSidebar">
+
+            <!-- Header -->
+            <div class="mobile-sidebar-header">
+                <button class="close-sidebar-btn" id="closeSidebar" aria-label="Close Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="mobile-nav">
+                <ul class="mobile-list">
+                    <li class="mobile-item"><a href="index.html" class="mobile-link active">Home</a></li>
+                    <li class="mobile-item"><a href="about.html" class="mobile-link">About</a></li>
+                    <li class="mobile-item"><a href="services.html" class="mobile-link">Services</a></li>
+                    <li class="mobile-item"><a href="portfolio.html" class="mobile-link">Portfolio</a></li>
+                    <li class="mobile-item"><a href="pricing.html" class="mobile-link">Pricing</a></li>
+                    <li class="mobile-item"><a href="team.html" class="mobile-link">Team</a></li>
+                    <li class="mobile-item"><a href="careers.html" class="mobile-link">Careers</a></li>
+                    <li class="mobile-item"><a href="blog.html" class="mobile-link">Blog</a></li>
+                    <li class="mobile-item"><a href="contact.html" class="mobile-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Buttons -->
+            <div class="mobile-actions">
+                <a href="javascript:void(0)" class="btn btn-login" onclick="openAuth()">
+                    LOGIN
+                </a>
+
+                <a href="contact.html" class="btn btn-started">
+                    GET STARTED
+                </a>
+            </div>
+
+            <!-- Contact -->
+            <div class="mobile-contact-info">
+                <span class="mobile-contact-title">Contact Information</span>
+
+                <a href="tel:+919676778900" class="mobile-contact-link">
+                    +91 96767 78900
+                </a>
+
+                <a href="mailto:stackly@agency.com" class="mobile-contact-link">
+                    stackly@agency.com
+                </a>
+            </div>
+
         </div>
     </div>
 
@@ -156,7 +198,8 @@
                             <h3 style="font-size: 1.6rem; margin: 15px 0 10px 0;">Aurelia Horology</h3>
                             <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">A sleek 3D
                                 watch customizer storefront designed to elevate premium brand engagement.</p>
-                            <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.85rem;">Read
+                            <a href="404.html" class="btn btn-secondary"
+                                style="padding: 10px 20px; font-size: 0.85rem;">Read
                                 Case Study</a>
                         </div>
                     </div>
@@ -174,7 +217,8 @@
                             <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">Developing
                                 a
                                 secure mobile hardware-integrated interface for blockchain operations.</p>
-                            <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.85rem;">Read
+                            <a href="404.html" class="btn btn-secondary"
+                                style="padding: 10px 20px; font-size: 0.85rem;">Read
                                 Case Study</a>
                         </div>
                     </div>
@@ -192,7 +236,8 @@
                             <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">
                                 Structuring
                                 server clusters and real-time regression hooks for commercial analytics.</p>
-                            <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.85rem;">Read
+                            <a href="404.html" class="btn btn-secondary"
+                                style="padding: 10px 20px; font-size: 0.85rem;">Read
                                 Case Study</a>
                         </div>
                     </div>
@@ -211,7 +256,8 @@
                                 custom typography guidelines, print cards, and vector logos for Mediterranean
                                 suites.
                             </p>
-                            <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.85rem;">Read
+                            <a href="404.html" class="btn btn-secondary"
+                                style="padding: 10px 20px; font-size: 0.85rem;">Read
                                 Case Study</a>
                         </div>
                     </div>
@@ -231,7 +277,8 @@
                                 lightning-fast data portal for corporate CRM operations using vanilla JS and
                                 sockets.
                             </p>
-                            <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.85rem;">Read
+                            <a href="404.html" class="btn btn-secondary"
+                                style="padding: 10px 20px; font-size: 0.85rem;">Read
                                 Case Study</a>
                         </div>
                     </div>
@@ -282,7 +329,7 @@
                     We are ready to translate your strategic vision into digital performance. Get in touch with our
                     engineering estimators.
                 </p>
-                <a href="contact.html" class="btn btn-primary">Start Project Discovery</a>
+                <a href="404.html" class="btn btn-primary">Start Project Discovery</a>
             </div>
         </section>
 

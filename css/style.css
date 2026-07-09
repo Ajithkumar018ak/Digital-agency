@@ -498,29 +498,7 @@ h6 {
 }
 
 /* Full Screen Menu Mobile */
-.mobile-nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    background: rgba(5, 8, 22, 0.98);
-    backdrop-filter: blur(30px);
-    -webkit-backdrop-filter: blur(30px);
-    z-index: 1500;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: var(--transition-smooth);
-}
 
-.mobile-nav.open {
-    opacity: 1;
-    visibility: visible;
-}
 
 .mobile-menu {
     display: flex;
@@ -982,4 +960,222 @@ textarea.form-control {
     background: var(--accent-glow);
     top: 45%;
     left: 30%;
+}
+
+
+.mobile-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.35s ease;
+    z-index: 9998;
+}
+
+.mobile-overlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.mobile-overlay-container {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    /* Left-ku badhila right */
+    left: auto;
+
+    width: 320px;
+    height: 100vh;
+
+    background: #111827;
+    overflow-y: auto;
+
+    transition: right 0.35s ease;
+    z-index: 9999;
+
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.4);
+}
+
+.mobile-overlay-container.active {
+    right: 0;
+}
+
+
+.mobile-sidebar-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px;
+}
+
+.close-sidebar-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+}
+
+
+
+/* ===========================
+   PREMIUM MOBILE SIDEBAR
+=========================== */
+
+.mobile-overlay {
+    position: fixed;
+    inset: 0;
+    background: transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: .35s ease;
+    z-index: 9998;
+}
+
+.mobile-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-overlay-container {
+    position: fixed;
+    top: 0;
+    right: -340px;
+    width: 260px;
+    max-width: 8ovw;
+    height: 100vh;
+
+    background: rgba(10, 15, 30, .96);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    border-left: 1px solid rgba(255, 255, 255, .08);
+    box-shadow: -20px 0 60px rgba(0, 0, 0, .45);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+    transition: right .45s cubic-bezier(.22, 1, .36, 1);
+
+    z-index: 9999;
+}
+
+.mobile-overlay-container.active {
+    right: 0;
+}
+
+/* Header */
+
+.mobile-sidebar-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    padding: 8px 12px !important;
+    margin: 0 !important;
+
+    min-height: auto !important;
+    height: auto !important;
+
+    border-bottom: none !important;
+}
+
+/* Close Button */
+
+.close-sidebar-btn {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .05);
+    color: #fff;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.close-sidebar-btn:hover {
+    background: #7C3AED;
+    transform: rotate(90deg);
+}
+
+/* Navigation */
+
+.mobile-nav {
+    margin: 0 !important;
+    padding: 0 16px 16px !important;
+}
+
+.mobile-list {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.mobile-item {
+    margin-bottom: 10px;
+}
+
+.mobile-link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 15px 18px;
+
+    color: #cbd5e1;
+    font-size: 17px;
+    font-weight: 600;
+
+    border-radius: 14px;
+
+    transition: .3s;
+}
+
+.mobile-link:hover,
+.mobile-link.active {
+    background: linear-gradient(135deg, #7C3AED, #06B6D4);
+    color: #fff;
+    transform: translateX(-6px);
+}
+
+/* Buttons */
+
+.mobile-actions {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mobile-actions .btn {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Contact */
+
+.mobile-contact-info {
+    margin: 20px;
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .08);
+}
+
+.mobile-contact-title {
+    display: block;
+    margin-bottom: 12px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mobile-contact-link {
+    display: block;
+    color: #94A3B8;
+    margin-top: 10px;
+    transition: .3s;
+}
+
+.mobile-contact-link:hover {
+    color: #06B6D4;
 }

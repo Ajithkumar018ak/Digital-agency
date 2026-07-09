@@ -57,23 +57,61 @@
     </header>
 
     <!-- --- MOBILE NAV FULLSCREEN --- -->
-    <div id="mobile-nav" class="mobile-nav">
-        <div class="mobile-menu">
-            <div class="mobile-item"><a href="index.html" class="mobile-link">Home</a></div>
-            <div class="mobile-item"><a href="about.html" class="mobile-link">About</a></div>
-            <div class="mobile-item"><a href="services.html" class="mobile-link">Services</a></div>
-            <div class="mobile-item"><a href="portfolio.html" class="mobile-link">Portfolio</a></div>
-            <div class="mobile-item"><a href="pricing.html" class="mobile-link">Pricing</a></div>
-            <div class="mobile-item"><a href="team.html" class="mobile-link">Team</a></div>
-            <div class="mobile-item"><a href="careers.html" class="mobile-link">Careers</a></div>
-            <div class="mobile-item"><a href="blog.html" class="mobile-link">Blog</a></div>
-            <div class="mobile-item"><a href="contact.html" class="mobile-link">Contact</a></div>
-            <div class="mobile-item"><a href="index.html#faq" class="mobile-link">FAQ</a></div>
-            <div class="mobile-item"><a href="login.html" class="mobile-link">Login</a></div>
+    <div class="mobile-overlay" id="mobileOverlay">
+        <div class="mobile-overlay-noise"></div>
 
+        <div class="mobile-overlay-container" id="mobileSidebar">
+
+            <!-- Header -->
+            <div class="mobile-sidebar-header">
+                <button class="close-sidebar-btn" id="closeSidebar" aria-label="Close Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="mobile-nav">
+                <ul class="mobile-list">
+                    <li class="mobile-item"><a href="index.html" class="mobile-link active">Home</a></li>
+                    <li class="mobile-item"><a href="about.html" class="mobile-link">About</a></li>
+                    <li class="mobile-item"><a href="services.html" class="mobile-link">Services</a></li>
+                    <li class="mobile-item"><a href="portfolio.html" class="mobile-link">Portfolio</a></li>
+                    <li class="mobile-item"><a href="pricing.html" class="mobile-link">Pricing</a></li>
+                    <li class="mobile-item"><a href="team.html" class="mobile-link">Team</a></li>
+                    <li class="mobile-item"><a href="careers.html" class="mobile-link">Careers</a></li>
+                    <li class="mobile-item"><a href="blog.html" class="mobile-link">Blog</a></li>
+                    <li class="mobile-item"><a href="contact.html" class="mobile-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Buttons -->
+            <div class="mobile-actions">
+                <a href="javascript:void(0)" class="btn btn-login" onclick="openAuth()">
+                    LOGIN
+                </a>
+
+                <a href="contact.html" class="btn btn-started">
+                    GET STARTED
+                </a>
+            </div>
+
+            <!-- Contact -->
+            <div class="mobile-contact-info">
+                <span class="mobile-contact-title">Contact Information</span>
+
+                <a href="tel:+919676778900" class="mobile-contact-link">
+                    +91 96767 78900
+                </a>
+
+                <a href="mailto:stackly@agency.com" class="mobile-contact-link">
+                    stackly@agency.com
+                </a>
+            </div>
 
         </div>
-
     </div>
 
     <!-- --- MAIN CONTENT --- -->
@@ -192,7 +230,7 @@
                         We do not compromise. We avoid bloated frameworks if unnecessary, providing optimized database
                         pipelines, custom CMS controls, and clean API hooks.
                     </p>
-                    <a href="contact.html" class="btn btn-secondary">Inquire Web Project</a>
+                    <a href="404.html" class="btn btn-secondary">Inquire Web Project</a>
                 </div>
                 <div class="reveal reveal-right">
                     <img src="assets/images/s1.webp" alt="Web Development"
@@ -216,7 +254,7 @@
                         From bluetooth hardware integration to secure database syncs and real-time push engines, we
                         deliver app store-ready tools that users love.
                     </p>
-                    <a href="contact.html" class="btn btn-secondary">Inquire Mobile Project</a>
+                    <a href="404.html" class="btn btn-secondary">Inquire Mobile Project</a>
                 </div>
                 <div class="reveal reveal-right" style="order: 1;">
                     <img src="assets/images/s2.webp" alt="App Development"
@@ -239,7 +277,7 @@
                         Our design team runs research audits on client sites to discover bottlenecks, improving checkout
                         flow conversion, navigation speed, and overall user engagement.
                     </p>
-                    <a href="contact.html" class="btn btn-secondary">Inquire Design Project</a>
+                    <a href="404.html" class="btn btn-secondary">Inquire Design Project</a>
                 </div>
                 <div class="reveal reveal-right">
                     <img src="assets/images/s3.webp" alt="UI UX Design"
@@ -262,7 +300,7 @@
                         We align your visual canvas with market audiences to express luxury, premium credibility, and
                         design sophistication.
                     </p>
-                    <a href="contact.html" class="btn btn-secondary">Inquire Branding</a>
+                    <a href="404.html" class="btn btn-secondary">Inquire Branding</a>
                 </div>
                 <div class="reveal reveal-right" style="order: 1;">
                     <img src="assets/images/s4.webp" alt="Branding"
@@ -285,7 +323,7 @@
                         By auditing page load speeds and mobile responsiveness, we align with Google search requirements
                         to drive organic client growth.
                     </p>
-                    <a href="contact.html" class="btn btn-secondary">Inquire SEO Audit</a>
+                    <a href="404.html" class="btn btn-secondary">Inquire SEO Audit</a>
                 </div>
                 <div class="reveal reveal-right">
                     <img src="assets/images/s5.webp" alt="SEO"
@@ -308,7 +346,7 @@
                         We integrate analytics dashboards so you can watch campaign spend margins, checkout conversions,
                         and ROI metrics in real time.
                     </p>
-                    <a href="contact.html" class="btn btn-secondary">Inquire Campaign Setup</a>
+                    <a href="404.html" class="btn btn-secondary">Inquire Campaign Setup</a>
                 </div>
                 <div class="reveal reveal-right" style="order: 1;">
                     <img src="assets/images/s6.webp" alt="Digital Marketing"
@@ -331,7 +369,7 @@
                         Our security engineers deploy firewalls, SSL encryptions, and automated backup nodes to
                         safeguard customer data.
                     </p>
-                    <a href="contact.html" class="btn btn-secondary">Inquire Cloud setup</a>
+                    <a href="404.html" class="btn btn-secondary">Inquire Cloud setup</a>
                 </div>
                 <div class="reveal reveal-right">
                     <img src="assets/images/s8.webp" alt="Cloud Architecture"
@@ -355,7 +393,7 @@
                         By replacing redundant tasks with scripts and automated review pipelines, we save teams
                         thousands of hours of manual labor.
                     </p>
-                    <a href="contact.html" class="btn btn-secondary">Inquire AI Integration</a>
+                    <a href="404.html" class="btn btn-secondary">Inquire AI Integration</a>
                 </div>
                 <div class="reveal reveal-right" style="order: 1;">
                     <img src="assets/images/s7.webp" alt="AI Automation"
@@ -378,7 +416,7 @@
                     Schedule a project discovery scoping session with our lead architects. We will detail technical
                     routes, visual milestones, and budget scoping.
                 </p>
-                <a href="contact.html" class="btn btn-primary">Book Consultation</a>
+                <a href="404.html" class="btn btn-primary">Book Consultation</a>
             </div>
         </section>
 

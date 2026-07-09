@@ -58,21 +58,61 @@
     </header>
 
     <!-- --- MOBILE NAV FULLSCREEN --- -->
-    <div id="mobile-nav" class="mobile-nav">
-        <div class="mobile-menu">
-            <div class="mobile-item"><a href="index.html" class="mobile-link">Home</a></div>
-            <div class="mobile-item"><a href="about.html" class="mobile-link">About</a></div>
-            <div class="mobile-item"><a href="services.html" class="mobile-link">Services</a></div>
-            <div class="mobile-item"><a href="portfolio.html" class="mobile-link">Portfolio</a></div>
-            <div class="mobile-item"><a href="pricing.html" class="mobile-link">Pricing</a></div>
-            <div class="mobile-item"><a href="team.html" class="mobile-link">Team</a></div>
-            <div class="mobile-item"><a href="careers.html" class="mobile-link">Careers</a></div>
-            <div class="mobile-item"><a href="blog.html" class="mobile-link">Blog</a></div>
-            <div class="mobile-item"><a href="contact.html" class="mobile-link">Contact</a></div>
-            <div class="mobile-item"><a href="index.html#faq" class="mobile-link">FAQ</a></div>
-            <div class="mobile-item"><a href="login.html" class="mobile-link">Login</a></div>
-        </div>
+    <div class="mobile-overlay" id="mobileOverlay">
+        <div class="mobile-overlay-noise"></div>
 
+        <div class="mobile-overlay-container" id="mobileSidebar">
+
+            <!-- Header -->
+            <div class="mobile-sidebar-header">
+                <button class="close-sidebar-btn" id="closeSidebar" aria-label="Close Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="mobile-nav">
+                <ul class="mobile-list">
+                    <li class="mobile-item"><a href="index.html" class="mobile-link active">Home</a></li>
+                    <li class="mobile-item"><a href="about.html" class="mobile-link">About</a></li>
+                    <li class="mobile-item"><a href="services.html" class="mobile-link">Services</a></li>
+                    <li class="mobile-item"><a href="portfolio.html" class="mobile-link">Portfolio</a></li>
+                    <li class="mobile-item"><a href="pricing.html" class="mobile-link">Pricing</a></li>
+                    <li class="mobile-item"><a href="team.html" class="mobile-link">Team</a></li>
+                    <li class="mobile-item"><a href="careers.html" class="mobile-link">Careers</a></li>
+                    <li class="mobile-item"><a href="blog.html" class="mobile-link">Blog</a></li>
+                    <li class="mobile-item"><a href="contact.html" class="mobile-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Buttons -->
+            <div class="mobile-actions">
+                <a href="javascript:void(0)" class="btn btn-login" onclick="openAuth()">
+                    LOGIN
+                </a>
+
+                <a href="contact.html" class="btn btn-started">
+                    GET STARTED
+                </a>
+            </div>
+
+            <!-- Contact -->
+            <div class="mobile-contact-info">
+                <span class="mobile-contact-title">Contact Information</span>
+
+                <a href="tel:+919676778900" class="mobile-contact-link">
+                    +91 96767 78900
+                </a>
+
+                <a href="mailto:stackly@agency.com" class="mobile-contact-link">
+                    stackly@yagency.com
+                </a>
+            </div>
+
+        </div>
     </div>
 
     <!-- --- MAIN CONTENT --- -->
