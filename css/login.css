@@ -214,12 +214,22 @@
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
-    padding: 20px 16px 6px 45px;
+    padding: 0 16px 0 45px;
     color: #ffffff;
     font-size: 0.92rem;
     font-family: 'Inter', sans-serif;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     box-sizing: border-box;
+}
+
+.form-input::placeholder {
+    color: #64748B;
+    opacity: 0.85;
+    transition: opacity 0.3s;
+}
+
+.form-input:focus::placeholder {
+    opacity: 0.4;
 }
 
 .input-icon {
@@ -234,27 +244,17 @@
     z-index: 5;
 }
 
-/* Floating labels style */
+/* Floating labels style - visually hidden for modern clean design, keeping screen reader accessibility */
 .form-label-floating {
-    position: absolute;
-    left: 45px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 0.92rem;
-    color: #94A3B8;
-    pointer-events: none;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 5;
-}
-
-/* Floating animation */
-.form-input:focus~.form-label-floating,
-.form-input:not(:placeholder-shown)~.form-label-floating {
-    top: 14px;
-    transform: translateY(0);
-    font-size: 0.72rem;
-    color: #06B6D4;
-    font-weight: 600;
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
 }
 
 .form-input:focus {
@@ -525,21 +525,11 @@
     }
 
     .form-input {
-        padding: 20px 14px 6px 40px;
+        padding: 0 14px 0 40px;
     }
 
     .input-icon {
         left: 14px;
-    }
-
-    .form-label-floating {
-        left: 40px;
-        font-size: 0.88rem;
-    }
-
-    .form-input:focus~.form-label-floating,
-    .form-input:not(:placeholder-shown)~.form-label-floating {
-        font-size: 0.68rem;
     }
 
     .btn-submit {

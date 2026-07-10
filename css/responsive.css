@@ -66,6 +66,10 @@
         grid-template-columns: repeat(2, 1fr);
     }
 
+    .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     /* Responsive navbar changes */
     /* Responsive navbar */
     .header .nav-menu,

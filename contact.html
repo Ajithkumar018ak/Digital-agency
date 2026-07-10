@@ -96,7 +96,7 @@
                 <div class="nav-item"><a href="careers.html" class="nav-link">Careers</a></div>
                 <div class="nav-item"><a href="blog.html" class="nav-link">Blog</a></div>
                 <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
-                <div class="nav-item"><a href="index.html#faq" class="nav-link">FAQ</a></div>
+
             </nav>
 
             <div class="nav-btn" style="display: flex; gap: 15px; align-items: center;">
@@ -245,8 +245,11 @@
                     <form id="contact-form" class="card" style="padding: 40px;">
                         <div class="form-group">
                             <label class="form-label" for="contact-name">Your Full Name</label>
+
                             <input type="text" id="contact-name" name="name" class="form-control"
-                                placeholder="E.g. Sophia Valentine" required>
+                                placeholder="E.g. Sophia Valentine" pattern="[A-Za-z\s]+"
+                                title="Please enter only alphabets."
+                                oninput="this.value = this.value.replace(/[^A-Za-z\s]/g, '')" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="contact-email">Email Address</label>
@@ -255,8 +258,11 @@
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="contact-phone">Phone Number</label>
+
                             <input type="tel" id="contact-phone" name="phone" class="form-control"
-                                placeholder="E.g. +44 20 7946 0912" required>
+                                placeholder="E.g. 9876543210" pattern="[0-9]+" inputmode="numeric" maxlength="15"
+                                title="Please enter numbers only."
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="contact-subject">Inquiry Subject</label>
@@ -399,10 +405,10 @@
                 <p class="footer-desc">Sculpting luxury digital architectures, brand interfaces, and high-performance
                     software systems.</p>
                 <div class="footer-socials">
-                    <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="404.html" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="404.html" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="404.html" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="404.html" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                 </div>
             </div>
 

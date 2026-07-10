@@ -160,3 +160,47 @@ function handleLogout() {
 
 // Expose globally
 window.handleLogout = handleLogout;
+
+// --- REDIRECT UNIMPLEMENTED FEATURES TO 404 ---
+document.addEventListener('click', (e) => {
+    // Find nearest clickable target (links, buttons, or custom interactive elements)
+    const target = e.target.closest('a, button, [style*="cursor"], .cal-day.has-event');
+    if (!target) return;
+
+    const tagName = target.tagName;
+    const id = target.id;
+    const onclick = target.getAttribute('onclick');
+
+    // Ignore interactive form controls and labels to allow normal editing/input interactions
+    if (['INPUT', 'TEXTAREA', 'SELECT', 'OPTION', 'LABEL'].includes(tagName)) {
+        return;
+    }
+
+    // Allow core layout interactive items
+    if (id === 'hamburger-btn' || id === 'sidebar-close-btn' || id === 'dash-overlay') {
+        return;
+    }
+
+    // Allow tab switching
+    if (target.closest('.menu-item[data-tab]') || (onclick && onclick.includes('switchTab'))) {
+        return;
+    }
+
+    // Allow logout
+    if (onclick && onclick.includes('handleLogout')) {
+        return;
+    }
+
+    // Allow real local HTML page links (like index.html)
+    if (tagName === 'A') {
+        const href = target.getAttribute('href');
+        if (href && href !== '#' && !href.startsWith('javascript:void(0)')) {
+            return;
+        }
+    }
+
+    // Otherwise, redirect the unimplemented button/link/feature to 404.html
+    e.preventDefault();
+    e.stopPropagation();
+    window.location.href = '404.html';
+}, true);

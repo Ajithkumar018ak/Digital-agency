@@ -142,10 +142,47 @@
         }, 2500);
     }
 
-    // 6. Bind to ready state or DOMContentLoaded
+    // 6. Prevent browser-injected visual search overlays (Edge/Chrome/etc.) and draggable search triggers
+    function setupBrowserOverlayPrevention() {
+        function processImage(img) {
+            if (img.tagName === 'IMG') {
+                img.setAttribute('disable-visual-search', 'true');
+                img.setAttribute('draggable', 'false');
+            }
+        }
+
+        // Run on currently available images
+        document.querySelectorAll('img').forEach(processImage);
+
+        // Observe document tree to automatically cover dynamically loaded dashboard images
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                mutation.addedNodes.forEach((node) => {
+                    if (node.nodeType === Node.ELEMENT_NODE) {
+                        if (node.tagName === 'IMG') {
+                            processImage(node);
+                        } else {
+                            node.querySelectorAll('img').forEach(processImage);
+                        }
+                    }
+                });
+            });
+        });
+
+        observer.observe(document.documentElement, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    // 7. Bind to ready state or DOMContentLoaded
     if (document.readyState === 'interactive' || document.readyState === 'complete') {
         init();
+        setupBrowserOverlayPrevention();
     } else {
-        document.addEventListener('DOMContentLoaded', init);
+        document.addEventListener('DOMContentLoaded', () => {
+            init();
+            setupBrowserOverlayPrevention();
+        });
     }
 })();

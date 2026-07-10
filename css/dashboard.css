@@ -19,6 +19,11 @@
     --dash-warning: #F59E0B;
 }
 
+/* Prevent Google Lens and browser overlays */
+img {
+    pointer-events: none;
+}
+
 /* --- DASHBOARD BASE --- */
 .dash-body {
     background-color: var(--dash-bg);

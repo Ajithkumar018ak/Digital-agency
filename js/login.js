@@ -46,7 +46,7 @@
                                 <!-- Email Address -->
                                 <div class="form-group">
                                     <div class="input-container">
-                                        <input type="email" id="modal-login-email" class="form-input" placeholder=" " required>
+                                        <input type="email" id="modal-login-email" class="form-input" placeholder="Email Address" required>
                                         <i class="fa-regular fa-envelope input-icon"></i>
                                         <label for="modal-login-email" class="form-label-floating">Email Address</label>
                                     </div>
@@ -59,7 +59,7 @@
                                 <!-- Password -->
                                 <div class="form-group">
                                     <div class="input-container">
-                                        <input type="password" id="modal-login-password" class="form-input" placeholder=" " required>
+                                        <input type="password" id="modal-login-password" class="form-input" placeholder="Password" required>
                                         <i class="fa-solid fa-lock input-icon"></i>
                                         <label for="modal-login-password" class="form-label-floating">Password</label>
                                         <button type="button" class="password-toggle" onclick="toggleModalPassword('modal-login-password', this)">
@@ -96,9 +96,18 @@
                                 <!-- Full Name -->
                                 <div class="form-group">
                                     <div class="input-container">
-                                        <input type="text" id="modal-signup-name" class="form-input" placeholder=" " required>
-                                        <i class="fa-regular fa-user input-icon"></i>
-                                        <label for="modal-signup-name" class="form-label-floating">Full Name</label>
+                                        <input
+    type="text"
+    id="modal-signup-name"
+    class="form-input"
+    placeholder="Full Name"
+    pattern="[A-Za-z\s]+"
+    title="Please enter only alphabets."
+    oninput="this.value = this.value.replace(/[^A-Za-z\s]/g, '')"
+    required>
+
+<i class="fa-regular fa-user input-icon"></i>
+<label for="modal-signup-name" class="form-label-floating">Full Name</label>
                                     </div>
                                     <div class="error-msg" id="modal-signup-name-error">
                                         <i class="fa-solid fa-circle-exclamation"></i>
@@ -109,7 +118,7 @@
                                 <!-- Email Address -->
                                 <div class="form-group">
                                     <div class="input-container">
-                                        <input type="email" id="modal-signup-email" class="form-input" placeholder=" " required>
+                                        <input type="email" id="modal-signup-email" class="form-input" placeholder="Email Address" required>
                                         <i class="fa-regular fa-envelope input-icon"></i>
                                         <label for="modal-signup-email" class="form-label-floating">Email Address</label>
                                     </div>
@@ -122,9 +131,20 @@
                                 <!-- Mobile Number -->
                                 <div class="form-group">
                                     <div class="input-container">
-                                        <input type="tel" id="modal-signup-mobile" class="form-input" placeholder=" " required>
-                                        <i class="fa-solid fa-mobile-screen-button input-icon"></i>
-                                        <label for="modal-signup-mobile" class="form-label-floating">Mobile Number</label>
+                                       <input
+    type="tel"
+    id="modal-signup-mobile"
+    class="form-input"
+    placeholder="Mobile Number"
+    pattern="[0-9]{10,15}"
+    inputmode="numeric"
+    maxlength="15"
+    title="Please enter numbers only."
+    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+    required>
+
+<i class="fa-solid fa-mobile-screen-button input-icon"></i>
+<label for="modal-signup-mobile" class="form-label-floating">Mobile Number</label>
                                     </div>
                                     <div class="error-msg" id="modal-signup-mobile-error">
                                         <i class="fa-solid fa-circle-exclamation"></i>
@@ -135,7 +155,7 @@
                                 <!-- Company Name (Optional) -->
                                 <div class="form-group">
                                     <div class="input-container">
-                                        <input type="text" id="modal-signup-company" class="form-input" placeholder=" ">
+                                        <input type="text" id="modal-signup-company" class="form-input" placeholder="Company Name (Optional)">
                                         <i class="fa-regular fa-building input-icon"></i>
                                         <label for="modal-signup-company" class="form-label-floating">Company Name (Optional)</label>
                                     </div>
@@ -144,7 +164,7 @@
                                 <!-- Password -->
                                 <div class="form-group">
                                     <div class="input-container">
-                                        <input type="password" id="modal-signup-password" class="form-input" placeholder=" " required>
+                                        <input type="password" id="modal-signup-password" class="form-input" placeholder="Password" required>
                                         <i class="fa-solid fa-lock input-icon"></i>
                                         <label for="modal-signup-password" class="form-label-floating">Password</label>
                                         <button type="button" class="password-toggle" onclick="toggleModalPassword('modal-signup-password', this)">
@@ -167,7 +187,7 @@
                                 <!-- Confirm Password -->
                                 <div class="form-group">
                                     <div class="input-container">
-                                        <input type="password" id="modal-signup-confirm" class="form-input" placeholder=" " required>
+                                        <input type="password" id="modal-signup-confirm" class="form-input" placeholder="Confirm Password" required>
                                         <i class="fa-solid fa-lock input-icon"></i>
                                         <label for="modal-signup-confirm" class="form-label-floating">Confirm Password</label>
                                         <button type="button" class="password-toggle" onclick="toggleModalPassword('modal-signup-confirm', this)">
@@ -206,7 +226,7 @@
                             <form id="modal-forgot-form" novalidate>
                                 <div class="form-group">
                                     <div class="input-container">
-                                        <input type="email" id="modal-forgot-email" class="form-input" placeholder=" " required>
+                                        <input type="email" id="modal-forgot-email" class="form-input" placeholder="Email Address" required>
                                         <i class="fa-regular fa-envelope input-icon"></i>
                                         <label for="modal-forgot-email" class="form-label-floating">Email Address</label>
                                     </div>
